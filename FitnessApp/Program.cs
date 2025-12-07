@@ -1,10 +1,22 @@
-using FitnessApp.Data; // Bunu en üste ekle
-using Microsoft.EntityFrameworkCore; // Bunu da en üste ekle
+using FitnessApp.Data;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore; 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders();
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    options.Password.RequireDigit = false; // Rakam zorunlu deðil
+    options.Password.RequireLowercase = false; // Küçük harf zorunlu deðil
+    options.Password.RequireUppercase = false; // Büyük harf zorunlu deðil
+    options.Password.RequireNonAlphanumeric = false; // Sembol (!,*) zorunlu deðil
+    options.Password.RequiredLength = 3; // En az 3 karakter (sau için)
+});
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -19,13 +31,17 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
 app.UseRouting();
-
+app.UseAuthentication(); //Önce kimlik doðrulama ardýndan yetki kontrolü
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
-
+//Seeding iþlemi
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    await DbSeeder.SeedRolesAndAdminAsync(services);
+}
 app.Run();
