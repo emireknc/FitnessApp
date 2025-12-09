@@ -1,0 +1,46 @@
+﻿@model FitnessApp.Models.Egitmen
+
+@{
+    ViewData["Title"] = "Eğitmeni Düzenle";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">Eğitmeni Düzenle</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label asp-for="AdSoyad" class="form-label">Ad Soyad</label>
+                            <input asp-for="AdSoyad" class="form-control" />
+                            <span asp-validation-for="AdSoyad" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Uzmanlik" class="form-label">Uzmanlık Alanı</label>
+                            <input asp-for="Uzmanlik" class="form-control" />
+                            <span asp-validation-for="Uzmanlik" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CalismaSaatleri" class="form-label">Çalışma Saatleri</label>
+                            <input asp-for="CalismaSaatleri" class="form-control" />
+                            <span asp-validation-for="CalismaSaatleri" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
+                            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+﻿@model FitnessApp.Models.Egitmen
+
+@{
+    ViewData["Title"] = "Silme Onayı";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger" role="alert">
+        <h4 class="alert-heading">Dikkat!</h4>
+        <p>Aşağıdaki eğitmen kaydını silmek üzeresiniz. Bu işlem geri alınamaz.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            Eğitmen Detayları
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Ad Soyad</dt>
+                <dd class="col-sm-9">@Model.AdSoyad</dd>
+
+                <dt class="col-sm-3">Uzmanlık</dt>
+                <dd class="col-sm-9">@Model.Uzmanlik</dd>
+
+                <dt class="col-sm-3">Çalışma Saatleri</dt>
+                <dd class="col-sm-9">@Model.CalismaSaatleri</dd>
+            </dl>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">Evet, Sil</button>
+                <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+            </form>
+        </div>
+    </div>
+</div>
