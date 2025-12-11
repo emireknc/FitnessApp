@@ -1,17 +1,18 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
+﻿using FitnessApp.Models;
 using FitnessApp.ViewModels; //Modelleri çağırdık
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 
 namespace FitnessApp.Controllers
 {
     public class AccountController : Controller
     {
         //Identity kütüphanesinin yöneticileri
-        private readonly UserManager<IdentityUser> _userManager;
-        private readonly SignInManager<IdentityUser> _signInManager;
+        private readonly UserManager<AppUser> _userManager;
+        private readonly SignInManager<AppUser> _signInManager;
 
         //Constructor: Servisleri içeri alıyoruz
-        public AccountController(UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager)
+        public AccountController(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
@@ -59,12 +60,14 @@ namespace FitnessApp.Controllers
         {
             if (!ModelState.IsValid) return View(model);
 
-            //Yeni kullanıcı nesnesi oluştur
-            var user = new IdentityUser
+            // Yeni kullanıcı nesnesi oluştur
+            var user = new AppUser // Artık AppUser kullanıyoruz!
             {
                 UserName = model.Email,
-                Email = model.Email
+                Email = model.Email,
+                AdSoyad = model.AdSoyad // BURAYI EKLE
             };
+            
 
             //Veritabanına kaydet
             var result = await _userManager.CreateAsync(user, model.Password);

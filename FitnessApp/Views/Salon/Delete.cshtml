@@ -1,0 +1,40 @@
+﻿@model FitnessApp.Models.Salon
+
+@{
+    ViewData["Title"] = "Silme Onayı";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger" role="alert">
+        <h4 class="alert-heading">Dikkat!</h4>
+        <p>Bu salonu silmek üzeresiniz. Eğer bu salonu silerseniz, buraya alınmış randevular da etkilenebilir.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            Salon Detayları
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Salon Adı</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.SalonAdi)</dd>
+
+                <dt class="col-sm-3">Kapasite</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Kapasite) Kişi</dd>
+
+                <dt class="col-sm-3">Verilen Hizmet</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-secondary">
+                        @Html.DisplayFor(model => model.Hizmet.HizmetAdi)
+                    </span>
+                </dd>
+            </dl>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">Evet, Sil</button>
+                <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+            </form>
+        </div>
+    </div>
+</div>

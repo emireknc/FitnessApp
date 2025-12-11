@@ -1,14 +1,24 @@
-﻿namespace FitnessApp.Models
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace FitnessApp.Models
 {
     public class Egitmen
     {
         public int Id { get; set; }
-        public string AdSoyad { get; set; } // Eğitmenin tam adı
-        public string Uzmanlik { get; set; } // Uzmanlık alanı (Örn: Kilo Verme, Kas Yapma)
 
-        public string CalismaSaatleri { get; set; } // Örn: "09:00-17:00"
+        [Required(ErrorMessage = "Ad Soyad zorunludur.")]
+        [Display(Name = "Ad Soyad")]
+        public string? AdSoyad { get; set; }
 
-        // İlişki: Bir eğitmenin birden fazla randevusu olabilir
-        public ICollection<Randevu> Randevular { get; set; }
+        //Uzmanlık string'i yerine ID kullanıyoruz!
+        public int UzmanlikAlaniId { get; set; }
+        [ForeignKey("UzmanlikAlaniId")]
+        public UzmanlikAlani? UzmanlikAlani { get; set; }
+
+        //Çalışma Saatleri string'i yerine Musaitlik tablosu
+        public ICollection<EgitmenMusaitlik> MusaitlikProgrami { get; set; } = new List<EgitmenMusaitlik>();
+
+        public ICollection<Randevu> Randevular { get; set; } = new List<Randevu>();
     }
 }

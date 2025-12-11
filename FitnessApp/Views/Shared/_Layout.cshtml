@@ -1,6 +1,7 @@
 ﻿@using Microsoft.AspNetCore.Identity
-@inject SignInManager<IdentityUser> SignInManager
-@inject UserManager<IdentityUser> UserManager
+@using FitnessApp.Models 
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,6 +37,8 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" asp-controller="Hizmet" asp-action="Index">Hizmet Yönetimi</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Uzmanlik" asp-action="Index">Uzmanlık Alanları</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Salon" asp-action="Index">Salon Yönetimi</a></li>
                                     <li><a class="dropdown-item" asp-controller="Egitmen" asp-action="Index">Eğitmen Yönetimi</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li><a class="dropdown-item" asp-controller="Randevu" asp-action="Index">Randevu Yönetimi</a></li>

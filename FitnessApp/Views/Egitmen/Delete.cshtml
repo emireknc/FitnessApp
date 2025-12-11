@@ -19,11 +19,9 @@
                 <dt class="col-sm-3">Ad Soyad</dt>
                 <dd class="col-sm-9">@Model.AdSoyad</dd>
 
-                <dt class="col-sm-3">Uzmanlık</dt>
-                <dd class="col-sm-9">@Model.Uzmanlik</dd>
+                <dt class="col-sm-3">Uzmanlık Alanı</dt>
+                <dd class="col-sm-9">@Model.UzmanlikAlani?.Ad</dd>
 
-                <dt class="col-sm-3">Çalışma Saatleri</dt>
-                <dd class="col-sm-9">@Model.CalismaSaatleri</dd>
             </dl>
 
             <form asp-action="Delete">

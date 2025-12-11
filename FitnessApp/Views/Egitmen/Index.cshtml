@@ -1,21 +1,20 @@
 ﻿@model IEnumerable<FitnessApp.Models.Egitmen>
 
 @{
-    ViewData["Title"] = "Eğitmen Yönetimi";
+    ViewData["Title"] = "Eğitmen Listesi";
 }
 
 <div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>@ViewData["Title"]</h2>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Eğitmen Yönetimi</h2>
         <a asp-action="Create" class="btn btn-primary">Yeni Eğitmen Ekle</a>
     </div>
 
-    <table class="table table-striped table-hover">
+    <table class="table table-hover table-striped">
         <thead>
             <tr>
-                <th>@Html.DisplayNameFor(model => model.AdSoyad)</th>
-                <th>@Html.DisplayNameFor(model => model.Uzmanlik)</th>
-                <th>@Html.DisplayNameFor(model => model.CalismaSaatleri)</th>
+                <th>Ad Soyad</th>
+                <th>Uzmanlık Alanı</th>
                 <th>İşlemler</th>
             </tr>
         </thead>
@@ -23,20 +22,25 @@
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>@Html.DisplayFor(modelItem => item.AdSoyad)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Uzmanlik)</td>
-                    <td>@Html.DisplayFor(modelItem => item.CalismaSaatleri)</td>
+                    <td>@item.AdSoyad</td>
+
                     <td>
-                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Düzenle</a> |
+                        @if (item.UzmanlikAlani != null)
+                        {
+                            <span class="badge bg-success">@item.UzmanlikAlani.Ad</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Tanımsız</span>
+                        }
+                    </td>
+
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
                         <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
                     </td>
                 </tr>
             }
         </tbody>
     </table>
-
-    @if (!Model.Any())
-    {
-        <div class="alert alert-warning">Henüz tanımlanmış eğitmen bulunmamaktadır.</div>
-    }
 </div>

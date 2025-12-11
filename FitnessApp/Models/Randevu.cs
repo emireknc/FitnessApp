@@ -1,25 +1,32 @@
-﻿namespace FitnessApp.Models
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace FitnessApp.Models
 {
     public class Randevu
     {
         public int Id { get; set; }
 
-        public DateTime RandevuTarihi { get; set; } // Randevunun tarihi ve saati
-        public DateTime OlusturulmaTarihi { get; set; } = DateTime.Now; // Kayıt anı
+        [Required]
+        [Display(Name = "Randevu Tarihi ve Saati")]
+        [DataType(DataType.DateTime)]
+        public DateTime Tarih { get; set; }
 
-        public bool OnayDurumu { get; set; } // Yönetici onayı (True/False)
+        // Kimin randevusu? (FK: AppUser Id)
+        public string? AppUserId { get; set; } // Custom user modelimizin ID'si
+        // [ForeignKey("AppUserId")] // Bu Identity ile otomatik bağlanır
 
-        // İlişkiler (Foreign Keys)
-
-        // Hangi hizmet?
-        public int HizmetId { get; set; }
-        public Hizmet Hizmet { get; set; }
-
-        // Hangi eğitmen?
+        //Hangi eğitmenle?
         public int EgitmenId { get; set; }
-        public Egitmen Egitmen { get; set; }
+        [ForeignKey("EgitmenId")]
+        public Egitmen? Egitmen { get; set; }
 
-        // Üye Id (Identity entegrasyonu sonra yapılacak)
-        public string UyeId { get; set; }
+        //Hangi salonda?
+        public int SalonId { get; set; }
+        [ForeignKey("SalonId")]
+        public Salon? Salon { get; set; }
+
+        [Display(Name = "Durum")]
+        public string? Durum { get; set; } = "Beklemede"; // Onaylandı/Reddedildi/Beklemede
     }
 }

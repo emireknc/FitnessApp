@@ -14,6 +14,7 @@
                 <div class="card-body">
                     <form asp-action="Edit">
                         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
                         <input type="hidden" asp-for="Id" />
 
                         <div class="mb-3">
@@ -23,17 +24,12 @@
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="Uzmanlik" class="form-label">Uzmanlık Alanı</label>
-                            <input asp-for="Uzmanlik" class="form-control" />
-                            <span asp-validation-for="Uzmanlik" class="text-danger"></span>
+                            <label asp-for="UzmanlikAlaniId" class="form-label">Uzmanlık Alanı</label>
+                            <select asp-for="UzmanlikAlaniId" class="form-control" asp-items="ViewBag.UzmanlikAlaniId">
+                                <option value="">--- Seçiniz ---</option>
+                            </select>
+                            <span asp-validation-for="UzmanlikAlaniId" class="text-danger"></span>
                         </div>
-
-                        <div class="mb-3">
-                            <label asp-for="CalismaSaatleri" class="form-label">Çalışma Saatleri</label>
-                            <input asp-for="CalismaSaatleri" class="form-control" />
-                            <span asp-validation-for="CalismaSaatleri" class="text-danger"></span>
-                        </div>
-
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
                             <a asp-action="Index" class="btn btn-secondary">İptal</a>

@@ -4,6 +4,10 @@ namespace FitnessApp.ViewModels
 {
     public class RegisterViewModel
     {
+        [Required(ErrorMessage = "Ad Soyad zorunludur.")]
+        [Display(Name = "Ad Soyad")]
+        public string? AdSoyad { get; set; }
+
         [Required(ErrorMessage = "Email zorunludur.")]
         [EmailAddress]
         public string Email { get; set; }

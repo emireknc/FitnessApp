@@ -9,7 +9,7 @@ namespace FitnessApp.Data
         public static async Task SeedRolesAndAdminAsync(IServiceProvider service)
         {
             //Kullanıcı ve Rol yöneticilerini çağırıyoruz
-            var userManager = service.GetService<UserManager<IdentityUser>>();
+            var userManager = service.GetService<UserManager<AppUser>>();
             var roleManager = service.GetService<RoleManager<IdentityRole>>();
 
             //1. Roller Var mı? Yoksa oluştur.
@@ -23,11 +23,12 @@ namespace FitnessApp.Data
             var adminUser = await userManager.FindByEmailAsync(adminEmail);
             if (adminUser == null)
             {
-                var newAdmin = new IdentityUser
+                var newAdmin = new AppUser
                 {
                     UserName = adminEmail,
                     Email = adminEmail,
-                    EmailConfirmed = true
+                    EmailConfirmed = true,
+                    AdSoyad = "Yusuf Emir Ekinci"
                 };
 
                 //Kullanıcıyı oluştur(Şifre: sau)

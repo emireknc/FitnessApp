@@ -1,0 +1,33 @@
+﻿@model FitnessApp.Models.Salon
+@{
+    ViewData["Title"] = "Yeni Salon";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-header bg-primary text-white">Yeni Salon Ekle</div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div class="mb-3">
+                            <label asp-for="SalonAdi" class="form-label"></label>
+                            <input asp-for="SalonAdi" class="form-control" placeholder="Örn: Yoga Stüdyosu A" />
+                            <span asp-validation-for="SalonAdi" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Kapasite" class="form-label"></label>
+                            <input asp-for="Kapasite" class="form-control" type="number" />
+                            <span asp-validation-for="Kapasite" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="HizmetId" class="form-label">Hangi Hizmet Verilecek?</label>
+                            <select asp-for="HizmetId" class="form-control" asp-items="ViewBag.HizmetId"></select>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Kaydet</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

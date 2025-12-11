@@ -2,7 +2,8 @@
 using FitnessApp.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
-using FitnessApp.Models; // Egitmen modelini kullanabilmek için
+using FitnessApp.Models;
+using Microsoft.AspNetCore.Mvc.Rendering; // SelectList için gerekli
 
 namespace FitnessApp.Controllers
 {
@@ -18,26 +19,39 @@ namespace FitnessApp.Controllers
             _context = context;
         }
 
-        // 1. Index (Listeleme): Tüm eğitmenleri gösterir
+        // Helper Metot: Uzmanlık Alanlarını Dropdown için hazırlar
+        private void PopulateUzmanlikAlaniDropDownList()
+        {
+            // Veritabanındaki tüm uzmanlık alanlarını çek ve View'a gönder
+            ViewData["UzmanlikAlaniId"] = new SelectList(_context.UzmanlikAlanlari, "Id", "Ad");
+        }
+
+        // 1. Index (Listeleme): Tüm eğitmenleri gösterir (Uzmanlık alanı adı da görünecek)
         public async Task<IActionResult> Index()
         {
-            var egitmenler = await _context.Egitmenler.ToListAsync();
+            // Eager Loading: Egitmenleri çekerken ilişkili UzmanlikAlani'nı da yanına ekle
+            var egitmenler = await _context.Egitmenler.Include(e => e.UzmanlikAlani).ToListAsync();
             return View(egitmenler);
         }
 
         // 2. Create (GET): Yeni eğitmen ekleme formunu gösterir
         public IActionResult Create()
         {
+            // Dropdown listesini doldur
+            PopulateUzmanlikAlaniDropDownList();
             return View();
         }
 
         // 3. Create (POST): Yeni eğitmen kaydını veritabanına ekler
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,AdSoyad,Uzmanlik,CalismaSaatleri")] Egitmen egitmen)
+        // DİKKAT: Artık Uzmanlik ve CalismaSaatleri yok, sadece UzmanlikAlaniId var!
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Maintainability", "CA1506:Avoid excessive class coupling")]
+        public async Task<IActionResult> Create([Bind("Id,AdSoyad,UzmanlikAlaniId")] Egitmen egitmen)
         {
-            // Randevular listesi null geleceği için validasyondan çıkarıyoruz (Hizmetlerdeki gibi)
+            // Randevular ve Musaitlik listeleri null geleceği için validasyondan çıkarıyoruz
             ModelState.Remove("Randevular");
+            ModelState.Remove("MusaitlikProgrami");
 
             if (ModelState.IsValid)
             {
@@ -45,6 +59,9 @@ namespace FitnessApp.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+
+            // Hata varsa formu tekrar gösterirken dropdown'ı yeniden doldur
+            PopulateUzmanlikAlaniDropDownList();
             return View(egitmen);
         }
 
@@ -56,20 +73,27 @@ namespace FitnessApp.Controllers
             var egitmen = await _context.Egitmenler.FindAsync(id);
             if (egitmen == null) return NotFound();
 
+            // Dropdown listesini doldur
+            PopulateUzmanlikAlaniDropDownList();
+
             return View(egitmen);
         }
 
         // 5. Edit (POST): Eğitmen kaydını günceller
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,AdSoyad,Uzmanlik,CalismaSaatleri")] Egitmen egitmen)
+        // DİKKAT: Artık Uzmanlik ve CalismaSaatleri yok, sadece UzmanlikAlaniId var!
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Maintainability", "CA1506:Avoid excessive class coupling")]
+        public async Task<IActionResult> Edit(int id, [Bind("Id,AdSoyad,UzmanlikAlaniId")] Egitmen egitmen)
         {
             if (id != egitmen.Id) return NotFound();
 
             ModelState.Remove("Randevular");
+            ModelState.Remove("MusaitlikProgrami");
 
             if (ModelState.IsValid)
             {
+                // ... (Kalan Try-Catch blokları aynı) ...
                 try
                 {
                     _context.Update(egitmen);
@@ -82,6 +106,9 @@ namespace FitnessApp.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
+
+            // Hata varsa formu tekrar gösterirken dropdown'ı yeniden doldur
+            PopulateUzmanlikAlaniDropDownList();
             return View(egitmen);
         }
 
@@ -90,7 +117,8 @@ namespace FitnessApp.Controllers
         {
             if (id == null) return NotFound();
 
-            var egitmen = await _context.Egitmenler.FirstOrDefaultAsync(m => m.Id == id);
+            // Uzmanlık Alanı adını görebilmek için Include ekledik
+            var egitmen = await _context.Egitmenler.Include(e => e.UzmanlikAlani).FirstOrDefaultAsync(m => m.Id == id);
             if (egitmen == null) return NotFound();
 
             return View(egitmen);
