@@ -11,21 +11,10 @@
                     <form asp-action="Register" method="post">
                         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-                        <div class="card-body">
-                            <form asp-action="Register" method="post">
-                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                                <div class="mb-3">
-                                    <label asp-for="AdSoyad" class="form-label">Ad Soyad</label>
-                                    <input asp-for="AdSoyad" class="form-control" />
-                                    <span asp-validation-for="AdSoyad" class="text-danger"></span>
-                                </div>
-                                <div class="mb-3">
-                                    <label asp-for="Email" class="form-label">Email Adresi</label>
-                                    <input asp-for="Email" class="form-control" />
-                                    <span asp-validation-for="Email" class="text-danger"></span>
-                                </div>
-
-                            </form>
+                        <div class="mb-3">
+                            <label asp-for="AdSoyad" class="form-label">Ad Soyad</label>
+                            <input asp-for="AdSoyad" class="form-control" />
+                            <span asp-validation-for="AdSoyad" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">

@@ -13,8 +13,9 @@ namespace FitnessApp.Models
         public DateTime Tarih { get; set; }
 
         // Kimin randevusu? (FK: AppUser Id)
-        public string? AppUserId { get; set; } // Custom user modelimizin ID'si
-        // [ForeignKey("AppUserId")] // Bu Identity ile otomatik bağlanır
+        public string? AppUserId { get; set; }// Custom user modelimizin ID'si
+        [ForeignKey("AppUserId")]
+        public AppUser? AppUser { get; set; }
 
         //Hangi eğitmenle?
         public int EgitmenId { get; set; }

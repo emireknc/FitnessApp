@@ -1,0 +1,41 @@
+﻿@model FitnessApp.Models.Randevu
+
+@{
+    ViewData["Title"] = "Randevu İptali";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger shadow-sm">
+        <h4 class="alert-heading"><i class="bi bi-exclamation-triangle-fill"></i> Emin misiniz?</h4>
+        <p>Aşağıdaki randevuyu iptal etmek üzeresiniz. Bu işlem geri alınamaz.</p>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            Randevu Detayları
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Tarih</dt>
+                <dd class="col-sm-9">@Model.Tarih.ToString("dd MMMM yyyy HH:mm")</dd>
+
+                <dt class="col-sm-3">Salon</dt>
+                <dd class="col-sm-9">@Model.Salon?.SalonAdi</dd>
+
+                <dt class="col-sm-3">Eğitmen</dt>
+                <dd class="col-sm-9">@Model.Egitmen?.AdSoyad</dd>
+
+                <dt class="col-sm-3">Durum</dt>
+                <dd class="col-sm-9">@Model.Durum</dd>
+            </dl>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger btn-lg">
+                    <i class="bi bi-trash"></i> Evet, İptal Et
+                </button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg">Vazgeç</a>
+            </form>
+        </div>
+    </div>
+</div>
