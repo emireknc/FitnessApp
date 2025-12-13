@@ -1,50 +1,67 @@
-﻿@model FitnessApp.Models.Randevu
+﻿@model IEnumerable<FitnessApp.Models.Ders>
 
 @{
-    ViewData["Title"] = "Randevu Al";
+    ViewData["Title"] = "Ders Programına Kayıt";
 }
 
-<div class="container mt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Yeni Randevu Oluştur</h4>
-                </div>
-                <div class="card-body">
-                    <form asp-action="Create">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="container mt-5">
+    <h2>🎯 Ders Programı & Kayıt</h2>
+    <p class="lead text-muted">Aşağıdaki derslerden müsait olanlara kayıt olabilirsiniz.</p>
 
-                        <div class="mb-3">
-                            <label asp-for="Tarih" class="form-label">Tarih ve Saat</label>
-                            <input asp-for="Tarih" class="form-control" type="datetime-local"
-                                   min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
-                            step="900" />  <span asp-validation-for="Tarih" class="text-danger"></span>
-                            <span asp-validation-for="Tarih" class="text-danger"></span>
-                        </div>
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
 
-                        <div class="mb-3">
-                            <label asp-for="SalonId" class="form-label">Salon ve Hizmet Seçimi</label>
-                            <select asp-for="SalonId" class="form-control" asp-items="ViewBag.SalonId">
-                                <option value="">-- Salon Seçiniz --</option>
-                            </select>
-                            <span asp-validation-for="SalonId" class="text-danger"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="EgitmenId" class="form-label">Eğitmen Seçimi</label>
-                            <select asp-for="EgitmenId" class="form-control" asp-items="ViewBag.EgitmenId">
-                                <option value="">-- Eğitmen Seçiniz --</option>
-                            </select>
-                            <span asp-validation-for="EgitmenId" class="text-danger"></span>
-                        </div>
-
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-success">Randevuyu Onayla</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+    <table class="table table-hover table-bordered bg-white shadow-sm mt-4">
+        <thead class="table-info">
+            <tr>
+                <th>Ders Adı</th>
+                <th>Tarih & Saat</th>
+                <th>Salon</th>
+                <th>Eğitmen</th>
+                <th>Doluluk</th>
+                <th>Kayıt</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-danger">Şu an kayıt olunabilir aktif bir ders bulunmamaktadır.</td>
+                </tr>
+            }
+            @foreach (var item in Model)
+            {
+               
+                    int toplamKapasite = item.Salon?.Kapasite ?? 0;
+                    int kayitliSayisi = item.Randevular?.Count ?? 0;
+                    
+                    // Kontenjan kontrolü Controller'da yapıldı, burada sadece gösteriyoruz.
+                    string dolulukMetni = $"{kayitliSayisi} / {toplamKapasite}";
+                
+                
+                <tr>
+                    <td>
+                        <strong>@item.Baslik</strong><br />
+                        <small class="text-muted">@item.Hizmet?.HizmetAdi</small>
+                    </td>
+                    <td>@item.TarihSaat.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@item.Salon?.SalonAdi</td>
+                    <td>@item.Egitmen?.AdSoyad</td>
+                    <td>@dolulukMetni</td>
+                    <td>
+                        <form asp-action="Create" method="post">
+                            <input type="hidden" name="dersId" value="@item.Id" />
+                            <button type="submit" class="btn btn-sm btn-success">Kayıt Ol</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
 </div>

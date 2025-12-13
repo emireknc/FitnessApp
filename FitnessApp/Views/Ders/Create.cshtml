@@ -1,0 +1,70 @@
+﻿@model FitnessApp.Models.Ders
+
+@{
+    ViewData["Title"] = "Yeni Ders Planla";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">📅 Yeni Ders Planla</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Baslik" class="form-label">Ders Başlığı (Örn: Sabah Yogası)</label>
+                            <input asp-for="Baslik" class="form-control" placeholder="Dersin adını yazınız..." />
+                            <span asp-validation-for="Baslik" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TarihSaat" class="form-label">Tarih ve Saat</label>
+                                <input asp-for="TarihSaat" class="form-control" type="datetime-local"
+                                       min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")"
+                                       step="900" />
+                                <span asp-validation-for="TarihSaat" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="SureDakika" class="form-label">Süre (Dakika)</label>
+                                <input asp-for="SureDakika" class="form-control" value="60" />
+                                <span asp-validation-for="SureDakika" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SalonId" class="form-label">Salon Seçimi</label>
+                            <select asp-for="SalonId" class="form-control" asp-items="ViewBag.SalonId"></select>
+                            <small class="text-muted">Kontenjan, seçilen salonun kapasitesi olacaktır.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="EgitmenId" class="form-label">Eğitmen Seçimi</label>
+                            <select asp-for="EgitmenId" class="form-control" asp-items="ViewBag.EgitmenId"></select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="HizmetId" class="form-label">Ders Türü (Hizmet)</label>
+                            <select asp-for="HizmetId" class="form-control" asp-items="ViewBag.HizmetId"></select>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">Dersi Oluştur</button>
+                            <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

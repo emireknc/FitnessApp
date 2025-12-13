@@ -94,6 +94,47 @@ namespace FitnessApp.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("FitnessApp.Models.Ders", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Baslik")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("EgitmenId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HizmetId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Kontenjan")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SalonId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SureDakika")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("TarihSaat")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EgitmenId");
+
+                    b.HasIndex("HizmetId");
+
+                    b.HasIndex("SalonId");
+
+                    b.ToTable("Dersler");
+                });
+
             modelBuilder.Entity("FitnessApp.Models.Egitmen", b =>
                 {
                     b.Property<int>("Id")
@@ -179,24 +220,32 @@ namespace FitnessApp.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("AppUserId")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("DersId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Durum")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("EgitmenId")
+                    b.Property<int?>("EgitmenId")
                         .HasColumnType("int");
 
                     b.Property<int?>("HizmetId")
                         .HasColumnType("int");
 
-                    b.Property<int>("SalonId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("Tarih")
+                    b.Property<DateTime>("IslemTarihi")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("SalonId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.HasIndex("DersId");
 
                     b.HasIndex("EgitmenId");
 
@@ -382,6 +431,33 @@ namespace FitnessApp.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("FitnessApp.Models.Ders", b =>
+                {
+                    b.HasOne("FitnessApp.Models.Egitmen", "Egitmen")
+                        .WithMany()
+                        .HasForeignKey("EgitmenId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FitnessApp.Models.Hizmet", "Hizmet")
+                        .WithMany()
+                        .HasForeignKey("HizmetId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FitnessApp.Models.Salon", "Salon")
+                        .WithMany()
+                        .HasForeignKey("SalonId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Egitmen");
+
+                    b.Navigation("Hizmet");
+
+                    b.Navigation("Salon");
+                });
+
             modelBuilder.Entity("FitnessApp.Models.Egitmen", b =>
                 {
                     b.HasOne("FitnessApp.Models.UzmanlikAlani", "UzmanlikAlani")
@@ -406,25 +482,31 @@ namespace FitnessApp.Migrations
 
             modelBuilder.Entity("FitnessApp.Models.Randevu", b =>
                 {
-                    b.HasOne("FitnessApp.Models.Egitmen", "Egitmen")
+                    b.HasOne("FitnessApp.Models.AppUser", "AppUser")
+                        .WithMany()
+                        .HasForeignKey("AppUserId");
+
+                    b.HasOne("FitnessApp.Models.Ders", "Ders")
                         .WithMany("Randevular")
-                        .HasForeignKey("EgitmenId")
+                        .HasForeignKey("DersId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("FitnessApp.Models.Egitmen", null)
+                        .WithMany("Randevular")
+                        .HasForeignKey("EgitmenId");
 
                     b.HasOne("FitnessApp.Models.Hizmet", null)
                         .WithMany("Randevular")
                         .HasForeignKey("HizmetId");
 
-                    b.HasOne("FitnessApp.Models.Salon", "Salon")
+                    b.HasOne("FitnessApp.Models.Salon", null)
                         .WithMany("Randevular")
-                        .HasForeignKey("SalonId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("SalonId");
 
-                    b.Navigation("Egitmen");
+                    b.Navigation("AppUser");
 
-                    b.Navigation("Salon");
+                    b.Navigation("Ders");
                 });
 
             modelBuilder.Entity("FitnessApp.Models.Salon", b =>
@@ -487,6 +569,11 @@ namespace FitnessApp.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("FitnessApp.Models.Ders", b =>
+                {
+                    b.Navigation("Randevular");
                 });
 
             modelBuilder.Entity("FitnessApp.Models.Egitmen", b =>

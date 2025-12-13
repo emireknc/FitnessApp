@@ -5,37 +5,38 @@
 }
 
 <div class="container mt-5">
-    <div class="alert alert-danger shadow-sm">
-        <h4 class="alert-heading"><i class="bi bi-exclamation-triangle-fill"></i> Emin misiniz?</h4>
-        <p>Aşağıdaki randevuyu iptal etmek üzeresiniz. Bu işlem geri alınamaz.</p>
-    </div>
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Randevu İptali</h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title text-center mb-4">Bu randevuyu iptal etmek istediğinize emin misiniz?</h5>
 
-    <div class="card shadow">
-        <div class="card-header bg-danger text-white">
-            Randevu Detayları
-        </div>
-        <div class="card-body">
-            <dl class="row">
-                <dt class="col-sm-3">Tarih</dt>
-                <dd class="col-sm-9">@Model.Tarih.ToString("dd MMMM yyyy HH:mm")</dd>
+                    <dl class="row">
+                        <dt class="col-sm-4">Ders Adı:</dt>
+                        <dd class="col-sm-8">@(Model.Ders?.Baslik ?? "-")</dd>
 
-                <dt class="col-sm-3">Salon</dt>
-                <dd class="col-sm-9">@Model.Salon?.SalonAdi</dd>
+                        <dt class="col-sm-4">Tarih ve Saat:</dt>
+                        <dd class="col-sm-8">@(Model.Ders?.TarihSaat.ToString("dd.MM.yyyy HH:mm") ?? "-")</dd>
 
-                <dt class="col-sm-3">Eğitmen</dt>
-                <dd class="col-sm-9">@Model.Egitmen?.AdSoyad</dd>
+                        <dt class="col-sm-4">Salon:</dt>
+                        <dd class="col-sm-8">@(Model.Ders?.Salon?.SalonAdi?? "-")</dd>
 
-                <dt class="col-sm-3">Durum</dt>
-                <dd class="col-sm-9">@Model.Durum</dd>
-            </dl>
+                        <dt class="col-sm-4">Eğitmen:</dt>
+                        <dd class="col-sm-8">@(Model.Ders?.Egitmen?.AdSoyad ?? "-")</dd>
+                    </dl>
 
-            <form asp-action="Delete">
-                <input type="hidden" asp-for="Id" />
-                <button type="submit" class="btn btn-danger btn-lg">
-                    <i class="bi bi-trash"></i> Evet, İptal Et
-                </button>
-                <a asp-action="Index" class="btn btn-secondary btn-lg">Vazgeç</a>
-            </form>
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger">Evet, İptal Et</button>
+                            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 </div>

@@ -18,19 +18,32 @@ namespace FitnessApp.Data
         public DbSet<Salon> Salonlar { get; set; }
         public DbSet<UzmanlikAlani> UzmanlikAlanlari { get; set; }
         public DbSet<EgitmenMusaitlik> EgitmenMusaitlikleri { get; set; }
+        public DbSet<Ders> Dersler { get; set; }
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        protected override void OnModelCreating(ModelBuilder builder)
         {
-            // Identity tablolarının anahtarlarını oluşturuyor.
-            base.OnModelCreating(modelBuilder);
+            base.OnModelCreating(builder);
 
-            modelBuilder.Entity<Egitmen>()
-                .Property(e => e.AdSoyad)
-                .IsRequired();
+            // 1. Ders - Salon İlişkisi
+            builder.Entity<Ders>()
+                .HasOne(d => d.Salon)
+                .WithMany()
+                .HasForeignKey(d => d.SalonId)
+                .OnDelete(DeleteBehavior.Restrict); // Salon silinirse Ders silinmesin, hata versin.
 
-            modelBuilder.Entity<Hizmet>()
-                .Property(h => h.Ucret)
-                .HasColumnType("decimal(18,2)");
+            // 2. Ders - Eğitmen İlişkisi
+            builder.Entity<Ders>()
+                .HasOne(d => d.Egitmen)
+                .WithMany()
+                .HasForeignKey(d => d.EgitmenId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // 3. Ders - Hizmet İlişkisi
+            builder.Entity<Ders>()
+                .HasOne(d => d.Hizmet)
+                .WithMany()
+                .HasForeignKey(d => d.HizmetId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

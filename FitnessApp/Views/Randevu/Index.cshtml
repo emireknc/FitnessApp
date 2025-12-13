@@ -1,25 +1,24 @@
 ﻿@model IEnumerable<FitnessApp.Models.Randevu>
 
 @{
-    ViewData["Title"] = User.IsInRole("Admin") ? "Tüm Randevular" : "Randevularım";
+    ViewData["Title"] = "Randevularım";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>@ViewData["Title"]</h2>
+<div class="container mt-5">
+    <h2>📅 Randevularım</h2>
 
-        <a asp-action="Create" class="btn btn-primary">
-            Yeni Randevu Al
-        </a>
-    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="alert alert-info">Admin Görünümü: Tüm randevular listeleniyor.</div>
+    }
 
-    <table class="table table-hover table-striped shadow-sm">
+    <table class="table table-hover table-bordered mt-3 shadow-sm bg-white">
         <thead class="table-dark">
             <tr>
-                <th>Tarih</th>
-                <th>Salon / Hizmet</th>
+                <th>Ders Adı</th>
+                <th>Tarih & Saat</th>
+                <th>Salon</th>
                 <th>Eğitmen</th>
-                <th>Durum</th>
                 @if (User.IsInRole("Admin"))
                 {
                     <th>Üye Bilgisi</th>
@@ -31,33 +30,20 @@
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>@item.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
-
                     <td>
-                        <strong>@item.Salon?.SalonAdi</strong><br />
-                        <small class="text-muted">@item.Salon?.Hizmet?.HizmetAdi</small>
+                        <strong>@(item.Ders?.Baslik ?? "-")</strong>
                     </td>
-
-                    <td>@item.Egitmen?.AdSoyad</td>
-
                     <td>
-                        @if (item.Durum == "Beklemede")
-                        {
-                            <span class="badge bg-warning text-dark">Beklemede</span>
-                        }
-                        else if (item.Durum == "Onaylandı")
-                        {
-                            <span class="badge bg-success">Onaylandı</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-danger">Reddedildi</span>
-                        }
+                        @(item.Ders?.TarihSaat.ToString("dd.MM.yyyy HH:mm") ?? "-")
                     </td>
+                    <td>
+                        @(item.Ders?.Salon?.SalonAdi ?? "-")
+                    </td>
+                    <td>@(item.Ders?.Egitmen?.AdSoyad ?? "-")</td>
 
                     @if (User.IsInRole("Admin"))
                     {
-                        <td><small>@item.AppUserId</small></td>
+                        <td>@(item.AppUser?.AdSoyad ?? item.AppUser?.Email)</td>
                     }
 
                     <td>
@@ -67,11 +53,4 @@
             }
         </tbody>
     </table>
-
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info text-center">
-            Henüz kayıtlı bir randevu bulunmamaktadır.
-        </div>
-    }
 </div>

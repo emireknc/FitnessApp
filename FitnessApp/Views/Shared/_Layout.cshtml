@@ -1,5 +1,5 @@
 ﻿@using Microsoft.AspNetCore.Identity
-@using FitnessApp.Models 
+@using FitnessApp.Models
 @inject SignInManager<AppUser> SignInManager
 @inject UserManager<AppUser> UserManager
 <!DOCTYPE html>
@@ -50,7 +50,8 @@
                                     <li><a class="dropdown-item" asp-controller="Salon" asp-action="Index">Salon Yönetimi</a></li>
                                     <li><a class="dropdown-item" asp-controller="Egitmen" asp-action="Index">Eğitmen Yönetimi</a></li>
                                     <li><hr class="dropdown-divider"></li>
-                                    <li><a class="dropdown-item" asp-controller="Randevu" asp-action="Index">Randevu Talepleri</a></li> 
+                                    <li><a class="dropdown-item" asp-controller="Randevu" asp-action="Index">Randevu Yönetimi</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Ders" asp-action="Index">Ders Programı Planla</a></li>
                                 </ul>
                             </li>
                         }
@@ -58,13 +59,12 @@
                     <ul class="navbar-nav ms-auto">
                         @if (SignInManager.IsSignedIn(User))
                         {
-                            @{
-                                // User objesini çekip Ad Soyad'ı alıyoruz
-                                var user = await UserManager.GetUserAsync(User);
-                                // Eğer AdSoyad doluysa onu kullan, değilse Email'i kullan.
-                                var adSoyad = user?.AdSoyad ?? User.Identity.Name;
-                            }
                             <li class="nav-item">
+                                @{
+                                    // Burası C# bloğu. Değişken tanımlıyoruz.
+                                    var user = await UserManager.GetUserAsync(User);
+                                    var adSoyad = user?.AdSoyad ?? User.Identity.Name;
+                                }
                                 <a class="nav-link text-dark" href="#">Merhaba, @adSoyad!</a>
                             </li>
                             <li class="nav-item">

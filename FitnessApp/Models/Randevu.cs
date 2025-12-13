@@ -7,27 +7,22 @@ namespace FitnessApp.Models
     {
         public int Id { get; set; }
 
-        [Required]
-        [Display(Name = "Randevu Tarihi ve Saati")]
-        [DataType(DataType.DateTime)]
-        public DateTime Tarih { get; set; }
+        // Randevunun oluşturulduğu an (Log tutmak için)
+        public DateTime IslemTarihi { get; set; } = DateTime.Now;
 
-        // Kimin randevusu? (FK: AppUser Id)
-        public string? AppUserId { get; set; }// Custom user modelimizin ID'si
+        // --- İLİŞKİLER ---
+
+        // 1. Hangi Kullanıcı?
+        public string? AppUserId { get; set; }
         [ForeignKey("AppUserId")]
         public AppUser? AppUser { get; set; }
 
-        //Hangi eğitmenle?
-        public int EgitmenId { get; set; }
-        [ForeignKey("EgitmenId")]
-        public Egitmen? Egitmen { get; set; }
-
-        //Hangi salonda?
-        public int SalonId { get; set; }
-        [ForeignKey("SalonId")]
-        public Salon? Salon { get; set; }
+        // 2. Hangi Derse Katılıyor? (Tüm detaylar Ders objesinin içinde)
+        public int DersId { get; set; }
+        [ForeignKey("DersId")]
+        public Ders? Ders { get; set; }
 
         [Display(Name = "Durum")]
-        public string? Durum { get; set; } = "Beklemede"; // Onaylandı/Reddedildi/Beklemede
+        public string Durum { get; set; } = "Onaylandı"; // Admin açtıysa direkt onaylı düşebilir
     }
 }
