@@ -17,12 +17,12 @@ namespace FitnessApp.Models
         [ForeignKey("AppUserId")]
         public AppUser? AppUser { get; set; }
 
-        // 2. Hangi Derse Katılıyor? (Tüm detaylar Ders objesinin içinde)
+        // 2. Hangi Derse Katılıyor? 
         public int DersId { get; set; }
         [ForeignKey("DersId")]
         public Ders? Ders { get; set; }
 
         [Display(Name = "Durum")]
-        public string Durum { get; set; } = "Onaylandı"; // Admin açtıysa direkt onaylı düşebilir
+        public string Durum { get; set; } = "Onaylandı"; /
     }
 }
