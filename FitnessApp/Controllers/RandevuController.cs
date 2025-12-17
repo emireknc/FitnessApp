@@ -38,7 +38,7 @@ namespace FitnessApp.Controllers
 
         public async Task<IActionResult> Create()
         {
-            // Sadece gelecekteki ve Kontenjanı dolmamış dersleri getir..
+            // Sadece gelecekteki ve Kontenjanı dolmamış dersleri getir...
             var dersler = await _context.Dersler
                 .Include(d => d.Salon)
                 .Include(d => d.Egitmen)
