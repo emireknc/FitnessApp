@@ -1,0 +1,44 @@
+﻿@model FitnessApp.Models.Ders
+
+@{
+    ViewData["Title"] = "Dersi İptal Et";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">🚨 Dersi İptal Et</h3>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title text-center mb-4">Bu dersi silmek istediğinize emin misiniz?</h5>
+
+                    <div class="alert alert-warning">
+                        <strong>Dikkat:</strong> Bu işlem geri alınamaz ve bu derse kayıtlı randevular da silinecektir.
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-4">Ders Başlığı</dt>
+                        <dd class="col-sm-8">@Model.Baslik</dd>
+
+                        <dt class="col-sm-4">Tarih</dt>
+                        <dd class="col-sm-8">@Model.TarihSaat.ToString("dd.MM.yyyy HH:mm")</dd>
+
+                        <dt class="col-sm-4">Eğitmen</dt>
+                        <dd class="col-sm-8">@Model.Egitmen?.AdSoyad</dd>
+
+                        <dt class="col-sm-4">Salon</dt>
+                        <dd class="col-sm-8">@Model.Salon?.SalonAdi</dd>
+                    </dl>
+
+                    <form asp-action="Delete" class="text-center mt-4">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn btn-danger btn-lg">Evet, İptal Et</button>
+                        <a asp-action="Index" class="btn btn-secondary btn-lg">Vazgeç</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

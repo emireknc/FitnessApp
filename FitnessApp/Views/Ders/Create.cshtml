@@ -16,8 +16,8 @@
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
                         <div class="mb-3">
-                            <label asp-for="Baslik" class="form-label">Ders Başlığı (Örn: Sabah Yogası)</label>
-                            <input asp-for="Baslik" class="form-control" placeholder="Dersin adını yazınız..." />
+                            <label asp-for="Baslik" class="form-label">Ders Başlığı</label>
+                            <input asp-for="Baslik" class="form-control" placeholder="Örn: Sabah Yogası" />
                             <span asp-validation-for="Baslik" class="text-danger"></span>
                         </div>
 
@@ -36,23 +36,36 @@
                             </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label asp-for="SalonId" class="form-label">Salon Seçimi</label>
-                            <select asp-for="SalonId" class="form-control" asp-items="ViewBag.SalonId"></select>
-                            <small class="text-muted">Kontenjan, seçilen salonun kapasitesi olacaktır.</small>
+                        <hr />
+
+                        <div class="alert alert-info">
+                            <small>ℹ️ Lütfen önce ders türünü seçiniz. Salon ve Eğitmenler buna göre listelenecektir.</small>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="EgitmenId" class="form-label">Eğitmen Seçimi</label>
-                            <select asp-for="EgitmenId" class="form-control" asp-items="ViewBag.EgitmenId"></select>
+                            <label asp-for="HizmetId" class="form-label fw-bold">1. Ders Türü (Hizmet) Seçiniz</label>
+                            <select asp-for="HizmetId" class="form-control" asp-items="ViewBag.HizmetId" id="hizmetSecimi">
+                                <option value="">-- Lütfen Önce Ders Türü Seçin --</option>
+                            </select>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="HizmetId" class="form-label">Ders Türü (Hizmet)</label>
-                            <select asp-for="HizmetId" class="form-control" asp-items="ViewBag.HizmetId"></select>
+                            <label asp-for="SalonId" class="form-label">2. Salon Seçimi</label>
+                            <select asp-for="SalonId" class="form-control" id="salonSecimi" disabled>
+                                <option>-- Önce Ders Türü Seçilmeli --</option>
+                            </select>
+                            <small class="text-muted">Seçilen ders türüne uygun salonlar listelenir.</small>
                         </div>
 
-                        <div class="d-grid gap-2">
+                        <div class="mb-3">
+                            <label asp-for="EgitmenId" class="form-label">3. Eğitmen Seçimi</label>
+                            <select asp-for="EgitmenId" class="form-control" id="egitmenSecimi" disabled>
+                                <option>-- Önce Ders Türü Seçilmeli --</option>
+                            </select>
+                            <small class="text-muted">Sadece bu alanda uzmanlığı olan eğitmenler listelenir.</small>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
                             <button type="submit" class="btn btn-success btn-lg">Dersi Oluştur</button>
                             <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
                         </div>
@@ -67,4 +80,86 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+        $(document).ready(function () {
+
+            // Bu fonksiyon dropdownları doldurur ve disable/enable ayarını yapar
+            function listeleriDoldur(data) {
+                var salonSelect = $("#salonSecimi");
+                var egitmenSelect = $("#egitmenSecimi");
+
+                // 1. SALONLARI DOLDUR
+                salonSelect.empty();
+                salonSelect.append($('<option></option>').val("").html("-- Salon Seçiniz --"));
+
+                if (data.salonlar.length === 0) {
+                    salonSelect.prop("disabled", true);
+                } else {
+                    salonSelect.prop("disabled", false);
+                    $.each(data.salonlar, function (i, salon) {
+                        var option = $('<option></option>').val(salon.id).html(salon.ad);
+
+                        // Eğer uygun değilse Gri yap ve Seçilemez kıl
+                        if (salon.uygunMu === false) {
+                            option.prop("disabled", true);
+                            option.css("color", "#999"); // Gri renk
+                            option.html(salon.ad + " (Uygun Değil ❌)"); // Uyarı yazısı
+                        } else {
+                            option.css("font-weight", "bold"); // Uygun olanlar kalın olsun
+                            option.html("✅ " + salon.ad);
+                        }
+                        salonSelect.append(option);
+                    });
+                }
+
+                // 2. EĞİTMENLERİ DOLDUR
+                egitmenSelect.empty();
+                egitmenSelect.append($('<option></option>').val("").html("-- Eğitmen Seçiniz --"));
+
+                if (data.egitmenler.length === 0) {
+                    egitmenSelect.prop("disabled", true);
+                } else {
+                    egitmenSelect.prop("disabled", false);
+                    $.each(data.egitmenler, function (i, hoca) {
+                        var option = $('<option></option>').val(hoca.id).html(hoca.ad);
+
+                        // Eğer uygun değilse
+                        if (hoca.uygunMu === false) {
+                            option.prop("disabled", true);
+                            option.css("color", "#999");
+                            option.html(hoca.ad + " (" + hoca.uzmanlik + " - Uygun Değil ❌)");
+                        } else {
+                            option.css("font-weight", "bold");
+                            option.html("✅ " + hoca.ad);
+                        }
+                        egitmenSelect.append(option);
+                    });
+                }
+            }
+
+            // Create sayfası için değişim olayı
+            $("#hizmetSecimi").change(function () {
+                var secilenHizmetId = $(this).val();
+
+                if (!secilenHizmetId) {
+                    $("#salonSecimi").prop("disabled", true).empty().append("<option>-- Önce Ders Türü --</option>");
+                    $("#egitmenSecimi").prop("disabled", true).empty().append("<option>-- Önce Ders Türü --</option>");
+                    return;
+                }
+
+                $.ajax({
+                    url: '/Ders/GetUygunSecenekler',
+                    type: 'GET',
+                    data: { hizmetId: secilenHizmetId },
+                    success: function (data) {
+                        listeleriDoldur(data);
+                    },
+                    error: function () {
+                        alert("Veri çekilemedi!");
+                    }
+                });
+            });
+        });
+    </script>
 }

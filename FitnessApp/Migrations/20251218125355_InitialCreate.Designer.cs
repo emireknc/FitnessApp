@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FitnessApp.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251213201707_DersSistemiGecis_v2")]
-    partial class DersSistemiGecis_v2
+    [Migration("20251218125355_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -113,9 +113,6 @@ namespace FitnessApp.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("HizmetId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Kontenjan")
                         .HasColumnType("int");
 
                     b.Property<int>("SalonId")

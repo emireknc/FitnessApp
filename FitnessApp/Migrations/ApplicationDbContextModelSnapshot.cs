@@ -112,9 +112,6 @@ namespace FitnessApp.Migrations
                     b.Property<int>("HizmetId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Kontenjan")
-                        .HasColumnType("int");
-
                     b.Property<int>("SalonId")
                         .HasColumnType("int");
 

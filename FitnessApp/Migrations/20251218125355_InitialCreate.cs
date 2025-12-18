@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace FitnessApp.Migrations
 {
     /// <inheritdoc />
-    public partial class FinalMimari : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -227,11 +227,42 @@ namespace FitnessApp.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
-            migrationBuilder.InsertData(
-                        table: "UzmanlikAlanlari",
-                        columns: new[] { "Ad" },
-                        values: new object[] { "Genel Fitness" }
-                );
+
+            migrationBuilder.CreateTable(
+                name: "Dersler",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Baslik = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    TarihSaat = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    SureDakika = table.Column<int>(type: "int", nullable: false),
+                    SalonId = table.Column<int>(type: "int", nullable: false),
+                    EgitmenId = table.Column<int>(type: "int", nullable: false),
+                    HizmetId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Dersler", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Dersler_Egitmenler_EgitmenId",
+                        column: x => x.EgitmenId,
+                        principalTable: "Egitmenler",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Dersler_Hizmetler_HizmetId",
+                        column: x => x.HizmetId,
+                        principalTable: "Hizmetler",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Dersler_Salonlar_SalonId",
+                        column: x => x.SalonId,
+                        principalTable: "Salonlar",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
 
             migrationBuilder.CreateTable(
                 name: "EgitmenMusaitlikleri",
@@ -261,22 +292,33 @@ namespace FitnessApp.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Tarih = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    AppUserId = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    EgitmenId = table.Column<int>(type: "int", nullable: false),
-                    SalonId = table.Column<int>(type: "int", nullable: false),
-                    Durum = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    HizmetId = table.Column<int>(type: "int", nullable: true)
+                    IslemTarihi = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    AppUserId = table.Column<string>(type: "nvarchar(450)", nullable: true),
+                    DersId = table.Column<int>(type: "int", nullable: false),
+                    Durum = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EgitmenId = table.Column<int>(type: "int", nullable: true),
+                    HizmetId = table.Column<int>(type: "int", nullable: true),
+                    SalonId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Randevular", x => x.Id);
                     table.ForeignKey(
+                        name: "FK_Randevular_AspNetUsers_AppUserId",
+                        column: x => x.AppUserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Randevular_Dersler_DersId",
+                        column: x => x.DersId,
+                        principalTable: "Dersler",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
                         name: "FK_Randevular_Egitmenler_EgitmenId",
                         column: x => x.EgitmenId,
                         principalTable: "Egitmenler",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Randevular_Hizmetler_HizmetId",
                         column: x => x.HizmetId,
@@ -286,8 +328,7 @@ namespace FitnessApp.Migrations
                         name: "FK_Randevular_Salonlar_SalonId",
                         column: x => x.SalonId,
                         principalTable: "Salonlar",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(
@@ -330,6 +371,21 @@ namespace FitnessApp.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Dersler_EgitmenId",
+                table: "Dersler",
+                column: "EgitmenId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Dersler_HizmetId",
+                table: "Dersler",
+                column: "HizmetId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Dersler_SalonId",
+                table: "Dersler",
+                column: "SalonId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Egitmenler_UzmanlikAlaniId",
                 table: "Egitmenler",
                 column: "UzmanlikAlaniId");
@@ -338,6 +394,16 @@ namespace FitnessApp.Migrations
                 name: "IX_EgitmenMusaitlikleri_EgitmenId",
                 table: "EgitmenMusaitlikleri",
                 column: "EgitmenId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Randevular_AppUserId",
+                table: "Randevular",
+                column: "AppUserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Randevular_DersId",
+                table: "Randevular",
+                column: "DersId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Randevular_EgitmenId",
@@ -389,6 +455,9 @@ namespace FitnessApp.Migrations
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");
+
+            migrationBuilder.DropTable(
+                name: "Dersler");
 
             migrationBuilder.DropTable(
                 name: "Egitmenler");

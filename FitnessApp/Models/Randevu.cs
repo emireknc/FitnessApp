@@ -23,6 +23,6 @@ namespace FitnessApp.Models
         public Ders? Ders { get; set; }
 
         [Display(Name = "Durum")]
-        public string Durum { get; set; } = "Onaylandı"; /
+        public string Durum { get; set; } = "Onaylandı"; 
     }
 }
