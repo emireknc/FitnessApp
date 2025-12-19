@@ -3,12 +3,20 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace FitnessApp.Models
 {
+    // Durumları yönetmek için Enum (Seçenek Listesi) tanımlıyoruz
+    public enum RandevuDurumu
+    {
+        Bekliyor,   // 0
+        Onaylandi,  // 1
+        Reddedildi  // 2
+    }
+
     public class Randevu
     {
         public int Id { get; set; }
 
-        // Randevunun oluşturulduğu an (Log tutmak için)
-        public DateTime IslemTarihi { get; set; } = DateTime.Now;
+        // Randevunun oluşturulduğu an
+        public DateTime KayitTarihi { get; set; } = DateTime.Now;
 
         // --- İLİŞKİLER ---
 
@@ -22,7 +30,14 @@ namespace FitnessApp.Models
         [ForeignKey("DersId")]
         public Ders? Ders { get; set; }
 
+        // --- YÖNETİM ÖZELLİKLERİ ---
+
         [Display(Name = "Durum")]
-        public string Durum { get; set; } = "Onaylandı"; 
+        // Varsayılan olarak "Bekliyor" statüsünde başlar
+        public RandevuDurumu Durum { get; set; } = RandevuDurumu.Bekliyor;
+
+        [Display(Name = "Red Nedeni")]
+        // Admin reddederse buraya açıklama yazacak (Boş olabilir)
+        public string? RedMesaji { get; set; }
     }
 }

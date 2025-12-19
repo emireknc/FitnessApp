@@ -222,9 +222,8 @@ namespace FitnessApp.Migrations
                     b.Property<int>("DersId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Durum")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Durum")
+                        .HasColumnType("int");
 
                     b.Property<int?>("EgitmenId")
                         .HasColumnType("int");
@@ -232,8 +231,11 @@ namespace FitnessApp.Migrations
                     b.Property<int?>("HizmetId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("IslemTarihi")
+                    b.Property<DateTime>("KayitTarihi")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("RedMesaji")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("SalonId")
                         .HasColumnType("int");

@@ -1,4 +1,5 @@
 ﻿@model IEnumerable<FitnessApp.Models.Ders>
+@using FitnessApp.Models
 
 @{
     ViewData["Title"] = "Ders Programı";
@@ -10,7 +11,7 @@
         <a asp-action="Create" class="btn btn-primary">+ Yeni Ders Ekle</a>
     </div>
 
-    <table class="table table-hover table-bordered bg-white shadow-sm">
+    <table class="table table-hover table-bordered bg-white shadow-sm text-center">
         <thead class="table-dark">
             <tr>
                 <th>Tarih/Saat</th>
@@ -25,26 +26,31 @@
         <tbody>
             @foreach (var item in Model)
             {
-                
-                    int toplamKapasite = item.Salon?.Kapasite ?? 1;
-                    int kayitliSayisi = item.Randevular?.Count ?? 0;
-                    
-                    string renk = kayitliSayisi >= toplamKapasite ? "text-danger" : "text-success";
-                
-                
+                // DÜZELTME: Doluluk hesabı sadece ONAYLANMIŞ randevulara göre yapılır.
+                // Bekleyenler kapasiteyi düşürmez.
+                int toplamKapasite = item.Salon?.Kapasite ?? 0;
+                int kayitliSayisi = item.Randevular?.Count(r => r.Durum == RandevuDurumu.Onaylandi) ?? 0;
+
+                string renk = kayitliSayisi >= toplamKapasite && toplamKapasite > 0 ? "text-danger" : "text-success";
+
                 <tr>
                     <td>@item.TarihSaat.ToString("dd.MM.yyyy HH:mm")</td>
                     <td>
-                        <strong>@item.Baslik</strong><br />
+                        <strong>@(item.Baslik ?? "İsimsiz")</strong><br />
                         <small class="text-muted">@item.Hizmet?.HizmetAdi</small>
                     </td>
                     <td>@item.Salon?.SalonAdi</td>
                     <td>@item.Egitmen?.AdSoyad</td>
-                    
-                    <td>@toplamKapasite Kişi</td> 
-                    
+
+                    <td>@toplamKapasite Kişi</td>
+
                     <td>
                         <span class="@renk fw-bold">@kayitliSayisi / @toplamKapasite</span>
+                        @if (toplamKapasite > 0 && kayitliSayisi >= toplamKapasite)
+                        {
+                            <br />
+                            <small class="text-danger fw-bold text-uppercase" style="font-size: 0.7rem;">Dolu</small>
+                        }
                     </td>
 
                     <td>

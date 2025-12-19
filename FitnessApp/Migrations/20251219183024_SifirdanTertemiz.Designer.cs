@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FitnessApp.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251218125355_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20251219183024_SifirdanTertemiz")]
+    partial class SifirdanTertemiz
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -225,9 +225,8 @@ namespace FitnessApp.Migrations
                     b.Property<int>("DersId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Durum")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Durum")
+                        .HasColumnType("int");
 
                     b.Property<int?>("EgitmenId")
                         .HasColumnType("int");
@@ -235,8 +234,11 @@ namespace FitnessApp.Migrations
                     b.Property<int?>("HizmetId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("IslemTarihi")
+                    b.Property<DateTime>("KayitTarihi")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("RedMesaji")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("SalonId")
                         .HasColumnType("int");

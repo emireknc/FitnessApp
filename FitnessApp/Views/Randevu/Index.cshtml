@@ -1,56 +1,187 @@
 ﻿@model IEnumerable<FitnessApp.Models.Randevu>
+@using FitnessApp.Models
 
 @{
-    ViewData["Title"] = "Randevularım";
+    ViewData["Title"] = "Randevu Yönetimi";
 }
 
-<div class="container mt-5">
-    <h2>📅 Randevularım</h2>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-calendar3"></i> @(User.IsInRole("Admin") ? "Tüm Randevu Talepleri" : "Randevularım")
+        </h2>
 
-    @if (User.IsInRole("Admin"))
+        @if (!User.IsInRole("Admin"))
+        {
+            <form asp-action="GecmisiTemizle" method="post" onsubmit="return confirm('Eski ve reddedilen randevularınız silinecek. Emin misiniz?');">
+                <button type="submit" class="btn btn-outline-secondary btn-sm shadow-sm">
+                    <i class="bi bi-trash"></i> Geçmişi Temizle
+                </button>
+            </form>
+        }
+    </div>
+
+    @if (TempData["Success"] != null)
     {
-        <div class="alert alert-info">Admin Görünümü: Tüm randevular listeleniyor.</div>
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
     }
 
-    <table class="table table-hover table-bordered mt-3 shadow-sm bg-white">
-        <thead class="table-dark">
-            <tr>
-                <th>Ders Adı</th>
-                <th>Tarih & Saat</th>
-                <th>Salon</th>
-                <th>Eğitmen</th>
-                @if (User.IsInRole("Admin"))
-                {
-                    <th>Üye Bilgisi</th>
-                }
-                <th>İşlemler</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        <strong>@(item.Ders?.Baslik ?? "-")</strong>
-                    </td>
-                    <td>
-                        @(item.Ders?.TarihSaat.ToString("dd.MM.yyyy HH:mm") ?? "-")
-                    </td>
-                    <td>
-                        @(item.Ders?.Salon?.SalonAdi ?? "-")
-                    </td>
-                    <td>@(item.Ders?.Egitmen?.AdSoyad ?? "-")</td>
-
-                    @if (User.IsInRole("Admin"))
+    <div class="card shadow border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="@(User.IsInRole("Admin") ? "table-dark" : "table-primary")">
+                    <tr>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <th>Üye Bilgisi</th>
+                        }
+                        <th>Ders & Eğitmen</th>
+                        <th>Tarih & Salon</th>
+                        <th>Durum</th>
+                        <th>@(User.IsInRole("Admin") ? "İşlemler" : "Bilgi / Açıklama")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
                     {
-                        <td>@(item.AppUser?.AdSoyad ?? item.AppUser?.Email)</td>
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">Henüz kayıtlı bir randevu bulunmuyor.</td>
+                        </tr>
                     }
+                    @foreach (var item in Model)
+                    {
+                        <tr class="@(item.Durum == RandevuDurumu.Reddedildi ? "table-light" : "")">
+                            @* --- ADMİN İÇİN ÜYE BİLGİSİ --- *@
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <td>
+                                    <div class="fw-bold">@item.AppUser?.AdSoyad</div>
+                                    <small class="text-muted">@item.AppUser?.Email</small>
+                                </td>
+                            }
 
-                    <td>
-                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">İptal Et</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+                            @* --- DERS BİLGİLERİ --- *@
+                            <td>
+                                <div class="fw-bold text-dark">@item.Ders?.Hizmet?.HizmetAdi</div>
+                                <small class="badge bg-light text-dark border">@item.Ders?.Egitmen?.AdSoyad</small>
+                            </td>
+                            <td>
+                                <div class="small">@item.Ders?.TarihSaat.ToString("dd.MM.yyyy HH:mm")</div>
+                                <div class="small text-muted"><i class="bi bi-geo-alt"></i> @item.Ders?.Salon?.SalonAdi</div>
+                            </td>
+
+                            @* --- DURUM ROZETLERİ --- *@
+                            <td>
+                                @switch (item.Durum)
+                                {
+                                    case RandevuDurumu.Bekliyor:
+                                        <span class="badge rounded-pill bg-warning text-dark"><i class="bi bi-clock"></i> Bekliyor</span>
+                                        break;
+                                    case RandevuDurumu.Onaylandi:
+                                        <span class="badge rounded-pill bg-success"><i class="bi bi-check-lg"></i> Onaylandı</span>
+                                        break;
+                                    case RandevuDurumu.Reddedildi:
+                                        <span class="badge rounded-pill bg-danger"><i class="bi bi-x-lg"></i> Reddedildi</span>
+                                        break;
+                                }
+                            </td>
+
+                            @* --- İŞLEMLER / AÇIKLAMA SÜTUNU (DÜZELTİLDİ) --- *@
+                            <td>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    @* ADMİN GÖRÜNÜMÜ *@
+                                    @if (item.Durum == RandevuDurumu.Bekliyor)
+                                    {
+                                        <div class="btn-group shadow-sm">
+                                            <form asp-action="Onayla" asp-route-id="@item.Id" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <button class="btn btn-sm btn-success">Onayla</button>
+                                            </form>
+                                            <button class="btn btn-sm btn-danger" onclick="reddetPrompt(@item.Id)">Reddet</button>
+                                        </div>
+                                    }
+                                    else if (item.Durum == RandevuDurumu.Reddedildi)
+                                    {
+                                        <div class="small text-danger">
+                                            <strong>Red Nedeni:</strong> @(string.IsNullOrEmpty(item.RedMesaji) ? "Belirtilmedi" : item.RedMesaji)
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">İşlem tamamlandı</span>
+                                    }
+                                }
+                                else
+                                {
+                                    @* ÜYE GÖRÜNÜMÜ (BURASI HATALIYDI, DÜZELDİ) *@
+                                    @if (item.Durum == RandevuDurumu.Bekliyor)
+                                    {
+                                        <span class="text-warning small fw-bold">
+                                            <i class="bi bi-hourglass-split"></i> Yönetici Onayı Bekleniyor
+                                        </span>
+                                    }
+                                    else if (item.Durum == RandevuDurumu.Reddedildi)
+                                    {
+                                        <div class="alert alert-danger mb-0 py-1 px-2 d-inline-block small">
+                                            <strong>Red Nedeni:</strong> @(string.IsNullOrEmpty(item.RedMesaji) ? "Belirtilmedi" : item.RedMesaji)
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-success small fw-bold">
+                                            <i class="bi bi-check-circle-fill"></i> Kaydınız Aktif
+                                        </span>
+                                    }
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
+
+@section Scripts {
+    <script>
+        function reddetPrompt(id) {
+            let neden = prompt("Üye için red nedeni yazınız (Boş bırakılabilir):");
+            if (neden !== null) {
+                // Dinamik form oluşturup post edelim
+                let form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/Randevu/Reddet';
+
+                // Anti-forgery token (Layout'ta varsa)
+                let tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+                if (tokenInput) {
+                    let token = tokenInput.value;
+                    let inputToken = document.createElement('input');
+                    inputToken.type = 'hidden';
+                    inputToken.name = '__RequestVerificationToken';
+                    inputToken.value = token;
+                    form.appendChild(inputToken);
+                }
+
+                let inputId = document.createElement('input');
+                inputId.type = 'hidden';
+                inputId.name = 'id';
+                inputId.value = id;
+                form.appendChild(inputId);
+
+                let inputNeden = document.createElement('input');
+                inputNeden.type = 'hidden';
+                inputNeden.name = 'redNedeni';
+                inputNeden.value = neden;
+                form.appendChild(inputNeden);
+
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+    </script>
+}

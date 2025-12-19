@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace FitnessApp.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class SifirdanTertemiz : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -292,10 +292,11 @@ namespace FitnessApp.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    IslemTarihi = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    KayitTarihi = table.Column<DateTime>(type: "datetime2", nullable: false),
                     AppUserId = table.Column<string>(type: "nvarchar(450)", nullable: true),
                     DersId = table.Column<int>(type: "int", nullable: false),
-                    Durum = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Durum = table.Column<int>(type: "int", nullable: false),
+                    RedMesaji = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     EgitmenId = table.Column<int>(type: "int", nullable: true),
                     HizmetId = table.Column<int>(type: "int", nullable: true),
                     SalonId = table.Column<int>(type: "int", nullable: true)
