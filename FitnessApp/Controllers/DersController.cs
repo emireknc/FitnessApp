@@ -47,23 +47,31 @@ namespace FitnessApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                // Eğitmen Çakışma Kontrolü
+
+                var dersBitis = ders.TarihSaat.AddMinutes(ders.SureDakika);
+
                 bool cakismaVar = await _context.Dersler.AnyAsync(d =>
-                    d.EgitmenId == ders.EgitmenId &&
-                    d.TarihSaat == ders.TarihSaat);
+            d.EgitmenId == ders.EgitmenId &&
+            ders.TarihSaat < d.TarihSaat.AddMinutes(d.SureDakika) &&
+            dersBitis > d.TarihSaat);
 
                 if (cakismaVar)
                 {
-                    ModelState.AddModelError("", "Bu eğitmenin bu saatte başka bir dersi var!");
+                    ModelState.AddModelError("", $"Hata: Seçilen eğitmen bu saat aralığında ({ders.TarihSaat:HH:mm} - {dersBitis:HH:mm}) başka bir derstedir!");
                 }
                 else
                 {
+                    // (Eğer View'dan (formdan) gelmiyorsa burada varsayılan değer atayabilirsin)
+                    // ders.Ucret = 250; 
+                    // ders.SureDakika = 60;
+
                     _context.Add(ders);
                     await _context.SaveChangesAsync();
                     return RedirectToAction(nameof(Index));
                 }
             }
 
+            // Hata varsa listeleri tekrar dolduruyoruz
             ViewData["SalonId"] = new SelectList(_context.Salonlar, "Id", "SalonAdi", ders.SalonId);
             ViewData["EgitmenId"] = new SelectList(_context.Egitmenler, "Id", "AdSoyad", ders.EgitmenId);
             ViewData["HizmetId"] = new SelectList(_context.Hizmetler, "Id", "HizmetAdi", ders.HizmetId);
@@ -137,39 +145,36 @@ namespace FitnessApp.Controllers
             return View(ders);
         }
 
-        // 🔥 AJAX FİLTRELEME (BU KISIM DÜZELTİLDİ: Esnek Eşleşme)
         [HttpGet]
         public async Task<JsonResult> GetUygunSecenekler(int hizmetId)
         {
+            // 1. EĞİTMENLER (İsim benzerliği ile devam edebilir, çünkü uzmanlık alanı metin olabilir)
+            // Ama eğer Eğitmen tablosunda da UzmanlikAlaniId varsa, onu da ID ile yapmak en doğrusu olur.
+            // Şimdilik mevcut yapıyı bozmuyorum:
             var hizmet = await _context.Hizmetler.FindAsync(hizmetId);
             if (hizmet == null) return Json(null);
 
-            string hizmetAdi = hizmet.HizmetAdi.ToLower();
+            string hizmetAdi = hizmet.HizmetAdi.ToUpper(new System.Globalization.CultureInfo("tr-TR"));
 
-            // Eğitmenleri Filtrele
             var tumEgitmenler = await _context.Egitmenler.Include(e => e.UzmanlikAlani).ToListAsync();
-            var egitmenListesi = tumEgitmenler.Select(e => new
-            {
+            var egitmenListesi = tumEgitmenler.Select(e => new {
                 id = e.Id,
                 ad = e.AdSoyad,
-                uzmanlik = e.UzmanlikAlani?.Ad ?? "Belirsiz",
                 uygunMu = e.UzmanlikAlani != null &&
-                          (hizmetAdi.Contains(e.UzmanlikAlani.Ad.ToLower()) ||
-                           e.UzmanlikAlani.Ad.ToLower().Contains(hizmetAdi))
+                          (hizmetAdi.Contains(e.UzmanlikAlani.Ad.ToUpper(new System.Globalization.CultureInfo("tr-TR"))) ||
+                           e.UzmanlikAlani.Ad.ToUpper(new System.Globalization.CultureInfo("tr-TR")).Contains(hizmetAdi))
             }).ToList();
 
-            // Salonları Filtrele (Kardiyo/Fitness Sorunu Çözüldü)
             var tumSalonlar = await _context.Salonlar.ToListAsync();
-            var salonListesi = tumSalonlar.Select(s => new
-            {
+            var salonListesi = tumSalonlar.Select(s => new {
                 id = s.Id,
                 ad = s.SalonAdi + " (Kap: " + s.Kapasite + ")",
-                // Kural: İsimler birbirini içeriyorsa UYGUNDUR.
-                // Örnek: Hizmet="Kardiyo Egzersiz", Salon="Kardiyo Salonu" -> Eşleşir.
-                uygunMu = s.SalonAdi.ToLower().Contains(hizmetAdi) ||
-                          hizmetAdi.Contains(s.SalonAdi.ToLower()) ||
-                          // Ekstra güvenlik: "Genel Fitness" seçince içinde "Fitness" geçen her yer gelsin.
-                          (hizmetAdi.Contains("fitness") && s.SalonAdi.ToLower().Contains("fitness"))
+
+                // Kural: Salonun veritabanındaki HizmetId'si, seçilen dersin HizmetId'sine eşit mi?
+                // Eşitse isminin ne olduğu umrumda değil, direkt getir.
+                // Yine de "Genel" salonlar için isim kontrolünü 'veya' (||) ile yedekte tuttum.
+                uygunMu = s.HizmetId == hizmetId ||
+                          s.SalonAdi.ToUpper(new System.Globalization.CultureInfo("tr-TR")).Contains(hizmetAdi)
             }).ToList();
 
             return Json(new { egitmenler = egitmenListesi, salonlar = salonListesi });

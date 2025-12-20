@@ -28,7 +28,7 @@ namespace FitnessApp.Data
                     UserName = adminEmail,
                     Email = adminEmail,
                     EmailConfirmed = true,
-                    AdSoyad = "Yusuf Emir Ekinci"
+                    AdSoyad = "Admin"
                 };
 
                 //Kullanıcıyı oluştur(Şifre: sau)

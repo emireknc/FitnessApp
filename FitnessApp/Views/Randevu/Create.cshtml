@@ -1,4 +1,5 @@
 ﻿@model IEnumerable<FitnessApp.Models.Ders>
+@using FitnessApp.Models
 
 @{
     ViewData["Title"] = "Ders Programına Kayıt";
@@ -10,58 +11,117 @@
 
     @if (TempData["Success"] != null)
     {
-        <div class="alert alert-success">@TempData["Success"]</div>
+        <div class="alert alert-success shadow-sm">
+            <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+        </div>
     }
     @if (TempData["Error"] != null)
     {
-        <div class="alert alert-danger">@TempData["Error"]</div>
+        <div class="alert alert-danger shadow-sm">
+            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+        </div>
     }
 
-    <table class="table table-hover table-bordered bg-white shadow-sm mt-4">
-        <thead class="table-info">
-            <tr>
-                <th>Ders Adı</th>
-                <th>Tarih & Saat</th>
-                <th>Salon</th>
-                <th>Eğitmen</th>
-                <th>Doluluk</th>
-                <th>Kayıt</th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (!Model.Any())
-            {
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered bg-white shadow-sm mt-4 align-middle">
+            <thead class="table-primary text-center">
                 <tr>
-                    <td colspan="6" class="text-center text-danger">Şu an kayıt olunabilir aktif bir ders bulunmamaktadır.</td>
+                    <th style="width: 35%;">Ders Detayları</th>
+                    <th>Tarih & Saat</th>
+                    <th>Salon</th>
+                    <th>Eğitmen</th>
+                    <th>Doluluk</th>
+                    <th>İşlem</th>
                 </tr>
-            }
-            @foreach (var item in Model)
-            {
-               
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-5">
+                            <i class="bi bi-calendar-x" style="font-size: 2rem;"></i><br />
+                            Şu an kayıt olunabilir aktif bir ders bulunmamaktadır.
+                        </td>
+                    </tr>
+                }
+                @foreach (var item in Model)
+                {
                     int toplamKapasite = item.Salon?.Kapasite ?? 0;
-                    int kayitliSayisi = item.Randevular?.Count ?? 0;
-                    
-                    // Kontenjan kontrolü Controller'da yapıldı, burada sadece gösteriyoruz.
+                    // Sadece onaylıları sayıyoruz
+                    int kayitliSayisi = item.Randevular?.Count(r => r.Durum == RandevuDurumu.Onaylandi) ?? 0;
+                    bool doluMu = kayitliSayisi >= toplamKapasite;
                     string dolulukMetni = $"{kayitliSayisi} / {toplamKapasite}";
-                
-                
-                <tr>
-                    <td>
-                        <strong>@item.Baslik</strong><br />
-                        <small class="text-muted">@item.Hizmet?.HizmetAdi</small>
-                    </td>
-                    <td>@item.TarihSaat.ToString("dd.MM.yyyy HH:mm")</td>
-                    <td>@item.Salon?.SalonAdi</td>
-                    <td>@item.Egitmen?.AdSoyad</td>
-                    <td>@dolulukMetni</td>
-                    <td>
-                        <form asp-action="Create" method="post">
-                            <input type="hidden" name="dersId" value="@item.Id" />
-                            <button type="submit" class="btn btn-sm btn-success">Kayıt Ol</button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+
+                    <tr class="@(doluMu ? "table-secondary text-muted" : "")">
+
+                        <td>
+                            <div class="d-flex flex-column">
+                                <span class="fw-bold text-primary fs-5">
+                                    @item.Hizmet?.HizmetAdi
+                                </span>
+
+                                <small class="text-dark fw-bold">@item.Baslik</small>
+
+                                @if (!string.IsNullOrEmpty(item.Hizmet?.Aciklama))
+                                {
+                                    <div class="text-muted small fst-italic mt-1 border-start border-3 border-info ps-2">
+                                        @item.Hizmet.Aciklama
+                                    </div>
+                                }
+
+                                <div class="mt-2">
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success">
+                                        <i class="bi bi-tag-fill"></i> @item.Hizmet?.Ucret.ToString("C2")
+                                    </span>
+                                    <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary ms-1">
+                                        <i class="bi bi-stopwatch"></i> @item.SureDakika Dk
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="text-center">
+                            <div class="fw-bold">@item.TarihSaat.ToString("dd.MM.yyyy")</div>
+                            <div class="text-muted small">@item.TarihSaat.ToString("HH:mm")</div>
+                        </td>
+
+                        <td class="text-center">@item.Salon?.SalonAdi</td>
+
+                        <td class="text-center">
+                            <span class="badge bg-light text-dark border">
+                                <i class="bi bi-person-badge"></i> @item.Egitmen?.AdSoyad
+                            </span>
+                        </td>
+
+                        <td class="text-center @(doluMu ? "text-danger fw-bold" : "text-success")">
+                            @dolulukMetni
+                            @if (doluMu)
+                            {
+                                <div class="badge bg-danger mt-1">DOLU</div>
+                            }
+                        </td>
+
+                        <td class="text-center">
+                            <form asp-action="Create" method="post">
+                                <input type="hidden" name="dersId" value="@item.Id" />
+
+                                @if (doluMu)
+                                {
+                                    <button type="button" class="btn btn-sm btn-secondary w-100" disabled>
+                                        <i class="bi bi-lock-fill"></i> Dolu
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-sm btn-success w-100 shadow-sm">
+                                        <i class="bi bi-plus-circle"></i> Kayıt Ol
+                                    </button>
+                                }
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>

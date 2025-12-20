@@ -21,10 +21,18 @@
         }
     </div>
 
+    @* --- HATA VE BAŞARI MESAJLARI --- *@
     @if (TempData["Success"] != null)
     {
         <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
             <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     }
@@ -41,7 +49,7 @@
                         <th>Ders & Eğitmen</th>
                         <th>Tarih & Salon</th>
                         <th>Durum</th>
-                        <th>@(User.IsInRole("Admin") ? "İşlemler" : "Bilgi / Açıklama")</th>
+                        <th>İşlemler</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -54,7 +62,6 @@
                     @foreach (var item in Model)
                     {
                         <tr class="@(item.Durum == RandevuDurumu.Reddedildi ? "table-light" : "")">
-                            @* --- ADMİN İÇİN ÜYE BİLGİSİ --- *@
                             @if (User.IsInRole("Admin"))
                             {
                                 <td>
@@ -63,7 +70,6 @@
                                 </td>
                             }
 
-                            @* --- DERS BİLGİLERİ --- *@
                             <td>
                                 <div class="fw-bold text-dark">@item.Ders?.Hizmet?.HizmetAdi</div>
                                 <small class="badge bg-light text-dark border">@item.Ders?.Egitmen?.AdSoyad</small>
@@ -73,7 +79,6 @@
                                 <div class="small text-muted"><i class="bi bi-geo-alt"></i> @item.Ders?.Salon?.SalonAdi</div>
                             </td>
 
-                            @* --- DURUM ROZETLERİ --- *@
                             <td>
                                 @switch (item.Durum)
                                 {
@@ -89,11 +94,9 @@
                                 }
                             </td>
 
-                            @* --- İŞLEMLER / AÇIKLAMA SÜTUNU (DÜZELTİLDİ) --- *@
                             <td>
                                 @if (User.IsInRole("Admin"))
                                 {
-                                    @* ADMİN GÖRÜNÜMÜ *@
                                     @if (item.Durum == RandevuDurumu.Bekliyor)
                                     {
                                         <div class="btn-group shadow-sm">
@@ -117,12 +120,21 @@
                                 }
                                 else
                                 {
-                                    @* ÜYE GÖRÜNÜMÜ (BURASI HATALIYDI, DÜZELDİ) *@
-                                    @if (item.Durum == RandevuDurumu.Bekliyor)
+                                    @* --- ÜYE İŞLEMLERİ (İPTAL ET BUTONU EKLENDİ) --- *@
+                                    @if (item.Ders.TarihSaat > DateTime.Now)
                                     {
-                                        <span class="text-warning small fw-bold">
-                                            <i class="bi bi-hourglass-split"></i> Yönetici Onayı Bekleniyor
-                                        </span>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <form asp-action="IptalEt" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Bu randevuyu iptal etmek istediğinize emin misiniz?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    <i class="bi bi-x-circle"></i> İptal Et
+                                                </button>
+                                            </form>
+                                            @if (item.Durum == RandevuDurumu.Onaylandi)
+                                            {
+                                                <span class="text-success small fw-bold"><i class="bi bi-check-circle-fill"></i> Aktif</span>
+                                            }
+                                        </div>
                                     }
                                     else if (item.Durum == RandevuDurumu.Reddedildi)
                                     {
@@ -132,9 +144,7 @@
                                     }
                                     else
                                     {
-                                        <span class="text-success small fw-bold">
-                                            <i class="bi bi-check-circle-fill"></i> Kaydınız Aktif
-                                        </span>
+                                        <span class="text-muted small">Geçmiş Ders</span>
                                     }
                                 }
                             </td>
@@ -151,19 +161,16 @@
         function reddetPrompt(id) {
             let neden = prompt("Üye için red nedeni yazınız (Boş bırakılabilir):");
             if (neden !== null) {
-                // Dinamik form oluşturup post edelim
                 let form = document.createElement('form');
                 form.method = 'POST';
                 form.action = '/Randevu/Reddet';
 
-                // Anti-forgery token (Layout'ta varsa)
                 let tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
                 if (tokenInput) {
-                    let token = tokenInput.value;
                     let inputToken = document.createElement('input');
                     inputToken.type = 'hidden';
                     inputToken.name = '__RequestVerificationToken';
-                    inputToken.value = token;
+                    inputToken.value = tokenInput.value;
                     form.appendChild(inputToken);
                 }
 

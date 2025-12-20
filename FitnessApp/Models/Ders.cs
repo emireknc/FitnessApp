@@ -17,7 +17,12 @@ namespace FitnessApp.Models
 
         [Required]
         [Display(Name = "Ders Süresi (Dakika)")]
-        public int SureDakika { get; set; } = 60;
+        public int SureDakika { get; set; } = 60; // Varsayılan 60 dk
+
+        [Required]
+        [Display(Name = "Ders Ücreti (TL)")]
+        [Column(TypeName = "decimal(18,2)")] // Para birimi için hassas ayar
+        public decimal Ucret { get; set; } = 0;
 
         // --- İLİŞKİLER ---
         public int SalonId { get; set; }

@@ -112,6 +112,9 @@ namespace FitnessApp.Migrations
                     b.Property<int>("HizmetId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("HizmetId1")
+                        .HasColumnType("int");
+
                     b.Property<int>("SalonId")
                         .HasColumnType("int");
 
@@ -121,11 +124,16 @@ namespace FitnessApp.Migrations
                     b.Property<DateTime>("TarihSaat")
                         .HasColumnType("datetime2");
 
+                    b.Property<decimal>("Ucret")
+                        .HasColumnType("decimal(18,2)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("EgitmenId");
 
                     b.HasIndex("HizmetId");
+
+                    b.HasIndex("HizmetId1");
 
                     b.HasIndex("SalonId");
 
@@ -190,18 +198,17 @@ namespace FitnessApp.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Aciklama")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("HizmetAdi")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Sure")
-                        .HasColumnType("int");
-
                     b.Property<decimal>("Ucret")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("VarsayilanSureDakika")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -228,9 +235,6 @@ namespace FitnessApp.Migrations
                     b.Property<int?>("EgitmenId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("HizmetId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("KayitTarihi")
                         .HasColumnType("datetime2");
 
@@ -247,8 +251,6 @@ namespace FitnessApp.Migrations
                     b.HasIndex("DersId");
 
                     b.HasIndex("EgitmenId");
-
-                    b.HasIndex("HizmetId");
 
                     b.HasIndex("SalonId");
 
@@ -444,6 +446,10 @@ namespace FitnessApp.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("FitnessApp.Models.Hizmet", null)
+                        .WithMany("Dersler")
+                        .HasForeignKey("HizmetId1");
+
                     b.HasOne("FitnessApp.Models.Salon", "Salon")
                         .WithMany()
                         .HasForeignKey("SalonId")
@@ -494,10 +500,6 @@ namespace FitnessApp.Migrations
                     b.HasOne("FitnessApp.Models.Egitmen", null)
                         .WithMany("Randevular")
                         .HasForeignKey("EgitmenId");
-
-                    b.HasOne("FitnessApp.Models.Hizmet", null)
-                        .WithMany("Randevular")
-                        .HasForeignKey("HizmetId");
 
                     b.HasOne("FitnessApp.Models.Salon", null)
                         .WithMany("Randevular")
@@ -584,7 +586,7 @@ namespace FitnessApp.Migrations
 
             modelBuilder.Entity("FitnessApp.Models.Hizmet", b =>
                 {
-                    b.Navigation("Randevular");
+                    b.Navigation("Dersler");
                 });
 
             modelBuilder.Entity("FitnessApp.Models.Salon", b =>

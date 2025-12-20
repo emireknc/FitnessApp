@@ -7,42 +7,55 @@
 <div class="container mt-4">
     <div class="row">
         <div class="col-md-6 offset-md-3">
-            <div class="card shadow-sm">
-                <div class="card-header bg-info text-white">
-                    <h4 class="mb-0">Hizmeti Düzenle</h4>
+            <div class="card shadow border-0">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0"><i class="bi bi-pencil-square"></i> Hizmeti Düzenle</h4>
                 </div>
-                <div class="card-body">
+                <div class="card-body bg-light">
                     <form asp-action="Edit">
                         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
                         <input type="hidden" asp-for="Id" />
 
                         <div class="mb-3">
-                            <label asp-for="HizmetAdi" class="form-label">Hizmet Adı</label>
+                            <label asp-for="HizmetAdi" class="form-label fw-bold">Hizmet Adı</label>
                             <input asp-for="HizmetAdi" class="form-control" />
                             <span asp-validation-for="HizmetAdi" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="Sure" class="form-label">Süre (dk)</label>
-                            <input asp-for="Sure" class="form-control" />
-                            <span asp-validation-for="Sure" class="text-danger"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="Ucret" class="form-label">Ücret (TL)</label>
-                            <input asp-for="Ucret" class="form-control" type="number" step="0.01" />
-                            <span asp-validation-for="Ucret" class="text-danger"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="Aciklama" class="form-label">Açıklama</label>
+                            <label asp-for="Aciklama" class="form-label fw-bold">Açıklama</label>
                             <textarea asp-for="Aciklama" class="form-control" rows="3"></textarea>
                             <span asp-validation-for="Aciklama" class="text-danger"></span>
                         </div>
 
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
-                            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Ucret" class="form-label fw-bold">Seans Ücreti</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₺</span>
+                                    <input asp-for="Ucret" class="form-control" type="number" step="0.01" />
+                                </div>
+                                <span asp-validation-for="Ucret" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="VarsayilanSureDakika" class="form-label fw-bold">Süre</label>
+                                <div class="input-group">
+                                    <input asp-for="VarsayilanSureDakika" class="form-control" type="number" />
+                                    <span class="input-group-text">Dk</span>
+                                </div>
+                                <span asp-validation-for="VarsayilanSureDakika" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="submit" class="btn btn-warning shadow-sm">
+                                <i class="bi bi-check-circle-fill"></i> Değişiklikleri Kaydet
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> İptal / Listeye Dön
+                            </a>
                         </div>
                     </form>
                 </div>

@@ -107,12 +107,26 @@ namespace FitnessApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var hizmet = await _context.Hizmetler.FindAsync(id);
+            // İlişkili dersleri de kontrol etmek için Include ekledik
+            var hizmet = await _context.Hizmetler
+                .Include(h => h.Dersler)
+                .FirstOrDefaultAsync(h => h.Id == id);
+
             if (hizmet != null)
             {
+                // GÜVENLİK KONTROLÜ: Eğer bu hizmete bağlı dersler varsa silme!
+                if (hizmet.Dersler != null && hizmet.Dersler.Any())
+                {
+                    // Kullanıcıya hata mesajı gösterip sayfada tutuyoruz
+                    TempData["Error"] = "Bu hizmete ait tanımlı dersler var! Önce o dersleri silmelisiniz.";
+                    return RedirectToAction(nameof(Index)); // veya Delete view'ına geri döndürebilirsin
+                }
+
                 _context.Hizmetler.Remove(hizmet);
                 await _context.SaveChangesAsync();
+                TempData["Success"] = "Hizmet başarıyla silindi.";
             }
+
             return RedirectToAction(nameof(Index));
         }
 

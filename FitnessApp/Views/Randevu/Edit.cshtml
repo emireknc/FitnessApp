@@ -1,5 +1,65 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model FitnessApp.Models.Randevu
+@using FitnessApp.Models
+
 @{
+    ViewData["Title"] = "Randevu Düzenle";
 }
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card shadow border-0">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0"><i class="bi bi-pencil-square"></i> Randevu Düzenle</h4>
+                </div>
+                <div class="card-body bg-light">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        @if (ViewBag.UyeAdSoyad != null)
+                        {
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Randevu Sahibi</label>
+                                <input type="text" class="form-control" value="@ViewBag.UyeAdSoyad" readonly disabled />
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <label asp-for="DersId" class="control-label fw-bold">Ders / Seans</label>
+                            <select asp-for="DersId" class="form-select" asp-items="ViewBag.DersId"></select>
+                            <span asp-validation-for="DersId" class="text-danger"></span>
+                            <small class="text-muted">Dikkat: Dersi değiştirmek kontenjan sorununa yol açabilir.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Durum" class="control-label fw-bold">Randevu Durumu</label>
+                            <select asp-for="Durum" class="form-select" asp-items="Html.GetEnumSelectList<RandevuDurumu>()"></select>
+                            <span asp-validation-for="Durum" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="RedMesaji" class="control-label fw-bold">Red Nedeni (Opsiyonel)</label>
+                            <textarea asp-for="RedMesaji" class="form-control" rows="2" placeholder="Reddedilme sebebini buraya girebilirsiniz..."></textarea>
+                            <span asp-validation-for="RedMesaji" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Kayıt Tarihi</label>
+                            <input type="text" class="form-control" value="@Model.KayitTarihi.ToString("dd.MM.yyyy HH:mm")" readonly />
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-info text-white shadow-sm">
+                                <i class="bi bi-save"></i> Değişiklikleri Kaydet
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Listeye Dön
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

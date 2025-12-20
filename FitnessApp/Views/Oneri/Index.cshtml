@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Akıllı Egzersiz Önerisi";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-header bg-gradient bg-primary text-white text-center py-4">
+                    <h3 class="mb-0"><i class="bi bi-robot"></i> Yapay Zeka Antrenör</h3>
+                    <p class="small mb-0 opacity-75">Saniyeler içinde vücut analizi ve ders önerisi</p>
+                </div>
+
+                <div class="card-body p-4 bg-light">
+                    <form asp-action="Hesapla" method="post">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Kilonuz (kg)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-speedometer2"></i></span>
+                                    <input type="number" name="kilo" class="form-control" step="0.1" required
+                                           placeholder="75.5" value="@ViewBag.Kilo">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Boyunuz (cm)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-rulers"></i></span>
+                                    <input type="number" name="boy" class="form-control" required
+                                           placeholder="180" value="@ViewBag.Boy">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Hedefiniz Nedir?</label>
+                            <select name="hedef" class="form-select">
+                                <option value="form">Form Korumak / Sağlık</option>
+                                <option value="kas">Kas Yapmak / Güçlenmek</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary w-100 py-2 fw-bold shadow-sm">
+                            <i class="bi bi-cpu-fill"></i> Analiz Et ve Öner 🚀
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            @if (ViewBag.Sonuc != null)
+            {
+                <div class="card shadow border-0 text-center animate__animated animate__fadeInUp">
+                    <div class="card-body p-5">
+                        <div class="display-1 @ViewBag.Renk mb-3">
+                            <i class="bi @ViewBag.Icon"></i>
+                        </div>
+
+                        <h5 class="text-muted text-uppercase small ls-2">Sizin İçin En Uygun Ders</h5>
+                        <h2 class="fw-bold text-dark mb-3">@ViewBag.Oneri</h2>
+
+                        <p class="lead text-secondary mb-4">@ViewBag.Sonuc</p>
+
+                        <hr>
+
+                        <a href="/Randevu/Create" class="btn btn-success btn-lg px-5 shadow-sm">
+                            <i class="bi bi-calendar-check"></i> Hemen Randevu Al
+                        </a>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
