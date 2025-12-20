@@ -1,10 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore; 
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using FitnessApp.Models;
 
 namespace FitnessApp.Data
 {
-   
     public class ApplicationDbContext : IdentityDbContext<AppUser>
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
@@ -18,27 +17,25 @@ namespace FitnessApp.Data
         public DbSet<Salon> Salonlar { get; set; }
         public DbSet<UzmanlikAlani> UzmanlikAlanlari { get; set; }
         public DbSet<EgitmenMusaitlik> EgitmenMusaitlikleri { get; set; }
+        public DbSet<EgitmenUzmanlik> EgitmenUzmanliklari { get; set; } // Yeni Tablo
         public DbSet<Ders> Dersler { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
 
-            // 1. Ders - Salon İlişkisi
             builder.Entity<Ders>()
                 .HasOne(d => d.Salon)
                 .WithMany()
                 .HasForeignKey(d => d.SalonId)
-                .OnDelete(DeleteBehavior.Restrict); // Salon silinirse Ders silinmesin, hata versin.
+                .OnDelete(DeleteBehavior.Restrict);
 
-            // 2. Ders - Eğitmen İlişkisi
             builder.Entity<Ders>()
                 .HasOne(d => d.Egitmen)
                 .WithMany()
                 .HasForeignKey(d => d.EgitmenId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // 3. Ders - Hizmet İlişkisi
             builder.Entity<Ders>()
                 .HasOne(d => d.Hizmet)
                 .WithMany()

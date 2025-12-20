@@ -1,19 +1,46 @@
 ﻿@model FitnessApp.Models.UzmanlikAlani
 
 @{
-    ViewData["Title"] = "Silme Onayı";
+    ViewData["Title"] = "Uzmanlık Sil";
 }
 
-<div class="container mt-5">
-    <h3>Bu uzmanlık alanını silmek istediğinizden emin misiniz?</h3>
-    <dl class="row">
-        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Ad)</dt>
-        <dd class="col-sm-10">@Html.DisplayFor(model => model.Ad)</dd>
-    </dl>
+<div class="container" style="margin-top: 120px; margin-bottom: 100px;">
+    <div class="row justify-content-center">
+        <div class="col-md-5 animate__animated animate__shakeX">
+            <div class="card shadow-lg border-0 rounded-0 overflow-hidden">
+                <div class="bg-danger" style="height: 6px;"></div>
 
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Sil" class="btn btn-danger" />
-        <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
-    </form>
+                <div class="card-body p-5 bg-white text-center">
+                    <div class="mb-4">
+                        <div class="d-inline-block bg-light rounded-circle p-4 mb-3">
+                            <i class="bi bi-shield-slash-fill text-danger" style="font-size: 4rem;"></i>
+                        </div>
+                        <h2 class="fw-extrabold text-dark mb-0" style="font-weight: 800; letter-spacing: -1px;">BRANŞI SİL?</h2>
+                    </div>
+
+                    <p class="text-muted mb-4">
+                        <strong class="text-danger">@Model.Ad</strong> uzmanlık alanını sistemden kaldırmak üzeresiniz.
+                    </p>
+
+                    @* Kritik Bilgilendirme Kutusu *@
+                    <div class="bg-dark p-4 rounded-0 mb-4 text-start">
+                        <div class="small fw-bold text-danger mb-1 text-uppercase">Sistem Uyarısı</div>
+                        <p class="text-white-50 small mb-0">
+                            Bu uzmanlık alanını silmek, bu branşa sahip eğitmenlerin yetkinlik listesini güncelleyecektir. İşlem geri alınamaz.
+                        </p>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg rounded-0 fw-bold py-3 shadow-sm text-uppercase" style="letter-spacing: 1px;">
+                                <i class="bi bi-trash3 me-2"></i> BRANŞI KALICI OLARAK SİL
+                            </button>
+                            <a asp-action="Index" class="btn btn-link text-muted fw-bold text-decoration-none small mt-2">İPTAL ET, LİSTEDE KALSIN</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

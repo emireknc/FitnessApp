@@ -1,36 +1,59 @@
 ﻿@model FitnessApp.Models.Egitmen
 
-@{
-    ViewData["Title"] = "Yeni Eğitmen Ekle";
-}
-
-<div class="container mt-4">
-    <div class="row">
-        <div class="col-md-6 offset-md-3">
-            <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Yeni Eğitmen Tanımla</h4>
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-danger text-white py-3">
+                    <h5 class="mb-0 fw-bold">YENİ ANTRENÖR KAYDI</h5>
                 </div>
-                <div class="card-body">
+                <div class="card-body p-4">
                     <form asp-action="Create">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="row mb-4">
+                            <div class="col-md-8">
+                                <label asp-for="AdSoyad" class="form-label fw-bold small text-muted">AD SOYAD</label>
+                                <input asp-for="AdSoyad" class="form-control rounded-0 border-2" required />
+                                <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <label class="form-label fw-bold small text-muted d-block">CİNSİYET</label>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <input type="radio" class="btn-check" name="Cinsiyet" id="male" value="true" checked>
+                                    <label class="btn btn-outline-info rounded-circle" for="male" style="width:45px;height:45px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-gender-male"></i></label>
 
-                        <div class="mb-3">
-                            <label asp-for="AdSoyad" class="form-label">Ad Soyad</label>
-                            <input asp-for="AdSoyad" class="form-control" placeholder="Örn: Burak Ekinci" />
-                            <span asp-validation-for="AdSoyad" class="text-danger"></span>
+                                    <input type="radio" class="btn-check" name="Cinsiyet" id="female" value="false">
+                                    <label class="btn btn-outline-danger rounded-circle" for="female" style="width:45px;height:45px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-gender-female"></i></label>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label asp-for="UzmanlikAlaniId" class="form-label">Uzmanlık Alanı</label>
-                            <select asp-for="UzmanlikAlaniId" class="form-control" asp-items="ViewBag.UzmanlikAlaniId">
-                                <option value="">--- Seçiniz ---</option>
-                            </select>
-                            <span asp-validation-for="UzmanlikAlaniId" class="text-danger"></span>
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="CalismaBaslangic" class="form-label fw-bold small text-muted">MESAİ BAŞLANGIÇ (0-23)</label>
+                                <input asp-for="CalismaBaslangic" type="number" min="0" max="23" class="form-control rounded-0 border-2" placeholder="Örn: 8" required />
+                                <span asp-validation-for="CalismaBaslangic" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="CalismaBitis" class="form-label fw-bold small text-muted">MESAİ BİTİŞ (0-23)</label>
+                                <input asp-for="CalismaBitis" type="number" min="0" max="23" class="form-control rounded-0 border-2" placeholder="Örn: 22" required />
+                                <span asp-validation-for="CalismaBitis" class="text-danger small"></span>
+                            </div>
                         </div>
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-success">Kaydet</button>
-                            <a asp-action="Index" class="btn btn-secondary">İptal / Listeye Dön</a>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-muted d-block">BRANŞLAR (UZMANLIKLAR)</label>
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                @foreach (var uzm in (List<FitnessApp.Models.UzmanlikAlani>)ViewBag.Uzmanliklar)
+                                {
+                                    <input type="checkbox" class="btn-check" id="uzm_@uzm.Id" name="secilenUzmanliklar" value="@uzm.Id">
+                                    <label class="btn btn-outline-dark btn-brans rounded-0 fw-bold" for="uzm_@uzm.Id">@uzm.Ad?.ToUpper()</label>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between pt-4 border-top">
+                            <a asp-action="Index" class="text-muted fw-bold small">VAZGEÇ</a>
+                            <button type="submit" class="btn btn-danger px-5 py-2 fw-bold rounded-0 shadow">KAYDET</button>
                         </div>
                     </form>
                 </div>
@@ -38,3 +61,17 @@
         </div>
     </div>
 </div>
+
+<style>
+    .btn-brans {
+        transition: 0.3s;
+        border-width: 2px;
+    }
+
+    .btn-check:checked + .btn-brans {
+        background-color: #e63946 !important;
+        border-color: #e63946 !important;
+        color: white !important;
+        transform: scale(1.05);
+    }
+</style>

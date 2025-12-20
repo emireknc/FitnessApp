@@ -1,57 +1,132 @@
-﻿@if (User.IsInRole("Admin"))
-{
-    <div class="container mt-4">
-        <h2 class="mb-4">📊 Yönetim Paneli Özeti</h2>
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
 
-        <div class="row text-center">
-            <div class="col-md-3">
-                <div class="card bg-primary text-white shadow">
-                    <div class="card-body">
-                        <h6>Toplam Üye</h6>
-                        <h3 id="uyeSayisi">...</h3>
-                    </div>
+<section class="hero-wrapper">
+    <video autoplay muted loop playsinline class="hero-video-bg">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-man-training-arms-with-dumbbells-2303-large.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content animate__animated animate__fadeInLeft">
+        <h1 class="hero-title">
+            SINIRLARINI <br>
+            <span class="text-main-red" style="color: #e63946;">ZORLA</span> <br>
+            <span class="text-stroke">KENDİNİ YARAT</span>
+        </h1>
+        <p class="fs-5 mb-4 text-white-50">Sakarya'nın en modern fitness istasyonu. <br> Profesyonel eğitmenlerle hedefine odaklan.</p>
+
+        <div class="d-flex gap-3">
+            <button class="btn btn-fitness btn-fitness-red" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRegister">
+                HEMEN BAŞLA
+            </button>
+            <button class="btn btn-fitness btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#moreInfo">
+                KEŞFET
+            </button>
+        </div>
+    </div>
+</section>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRegister" aria-labelledby="offcanvasRegisterLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title fw-bold" id="offcanvasRegisterLabel">AİLEMİZE KATIL</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="text-center mb-4">
+            <i class="bi bi-fire text-danger display-1"></i>
+            <p class="text-muted">Formu doldur, uzmanlarımız seni arayıp en uygun programı çıkarsın.</p>
+        </div>
+        <form id="quickContact">
+            <div class="mb-3">
+                <label class="form-label small fw-bold">AD SOYAD</label>
+                <input type="text" class="form-control rounded-0" placeholder="Emir Ekinci">
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-bold">E-POSTA</label>
+                <input type="email" class="form-control rounded-0" placeholder="emir@sakarya.edu.tr">
+            </div>
+            <button type="submit" class="btn btn-fitness btn-fitness-red w-100 mt-3">BİLGİ AL</button>
+        </form>
+    </div>
+</div>
+
+<div class="collapse" id="moreInfo">
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="stat-card text-center">
+                    <i class="bi bi-lightning-charge text-danger fs-1"></i>
+                    <h4 class="fw-bold mt-3">Hızlı Sonuç</h4>
+                    <p class="text-muted">AI destekli analizlerle gelişimini her an takip et.</p>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card bg-success text-white shadow">
-                    <div class="card-body">
-                        <h6>Onaylı Randevular</h6>
-                        <h3 id="randevuSayisi">...</h3>
-                    </div>
+            <div class="col-md-4">
+                <div class="stat-card text-center">
+                    <i class="bi bi-shield-check text-danger fs-1"></i>
+                    <h4 class="fw-bold mt-3">Uzman Kadro</h4>
+                    <p class="text-muted">Alanında uzman eğitmenlerden birebir destek al.</p>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card bg-info text-white shadow">
-                    <div class="card-body">
-                        <h6>Eğitmen Sayısı</h6>
-                        <h3 id="egitmenSayisi">...</h3>
-                    </div>
+            <div class="col-md-4">
+                <div class="stat-card text-center">
+                    <i class="bi bi-clock-history text-danger fs-1"></i>
+                    <h4 class="fw-bold mt-3">7/24 Erişim</h4>
+                    <p class="text-muted">Sana uygun saatlerde antrenman yapma özgürlüğü.</p>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card bg-warning text-dark shadow">
-                    <div class="card-body">
-                        <h6>En Popüler Branş</h6>
-                        <h3 id="populerHizmet" style="font-size: 1.2rem;">...</h3>
+        </div>
+    </div>
+</div>
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="container my-5">
+        <div class="p-5 bg-dark text-white shadow-lg">
+            <h2 class="fw-bold mb-4 border-start border-danger border-4 ps-3">📊 SİSTEM ÖZETİ</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-3">
+                    <div class="p-3 border border-secondary">
+                        <h6 class="text-danger small">TOPLAM ÜYE</h6>
+                        <h2 id="uyeSayisi" class="fw-bold">...</h2>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 border border-secondary">
+                        <h6 class="text-danger small">ONAYLI RANDEVULAR</h6>
+                        <h2 id="randevuSayisi" class="fw-bold">...</h2>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 border border-secondary">
+                        <h6 class="text-danger small">EĞİTMENLER</h6>
+                        <h2 id="egitmenSayisi" class="fw-bold">...</h2>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 border border-secondary">
+                        <h6 class="text-danger small">POPÜLER BRANŞ</h6>
+                        <h2 id="populerHizmet" class="fs-4 fw-bold">...</h2>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 }
+
 @section Scripts {
     <script>
-        // Sayfa yüklendiğinde REST API'ye istek atar
         document.addEventListener("DOMContentLoaded", function() {
-            fetch('/api/IstatistikApi/GenelOzet')
-                .then(response => response.json())
-                .then(data => {
-                    document.getElementById('uyeSayisi').innerText = data.uyeSayisi;
-                    document.getElementById('randevuSayisi').innerText = data.randevuSayisi;
-                    document.getElementById('egitmenSayisi').innerText = data.egitmenSayisi;
-                    document.getElementById('populerHizmet').innerText = data.populerHizmet;
-                })
-                .catch(error => console.error('API Hatası:', error));
+            // Admin istatistiklerini çek
+            if (document.getElementById('uyeSayisi')) {
+                fetch('/api/IstatistikApi/GenelOzet')
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('uyeSayisi').innerText = data.uyeSayisi;
+                        document.getElementById('randevuSayisi').innerText = data.randevuSayisi;
+                        document.getElementById('egitmenSayisi').innerText = data.egitmenSayisi;
+                        document.getElementById('populerHizmet').innerText = data.populerHizmet;
+                    });
+            }
         });
     </script>
 }

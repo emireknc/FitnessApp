@@ -152,7 +152,16 @@ namespace FitnessApp.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("UzmanlikAlaniId")
+                    b.Property<int>("CalismaBaslangic")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CalismaBitis")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Cinsiyet")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("UzmanlikAlaniId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -187,6 +196,29 @@ namespace FitnessApp.Migrations
                     b.HasIndex("EgitmenId");
 
                     b.ToTable("EgitmenMusaitlikleri");
+                });
+
+            modelBuilder.Entity("FitnessApp.Models.EgitmenUzmanlik", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("EgitmenId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UzmanlikAlaniId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EgitmenId");
+
+                    b.HasIndex("UzmanlikAlaniId");
+
+                    b.ToTable("EgitmenUzmanliklari");
                 });
 
             modelBuilder.Entity("FitnessApp.Models.Hizmet", b =>
@@ -265,7 +297,13 @@ namespace FitnessApp.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("AcilisSaati")
+                        .HasColumnType("int");
+
                     b.Property<int>("HizmetId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("KapanisSaati")
                         .HasColumnType("int");
 
                     b.Property<int>("Kapasite")
@@ -465,13 +503,9 @@ namespace FitnessApp.Migrations
 
             modelBuilder.Entity("FitnessApp.Models.Egitmen", b =>
                 {
-                    b.HasOne("FitnessApp.Models.UzmanlikAlani", "UzmanlikAlani")
+                    b.HasOne("FitnessApp.Models.UzmanlikAlani", null)
                         .WithMany("Egitmenler")
-                        .HasForeignKey("UzmanlikAlaniId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("UzmanlikAlani");
+                        .HasForeignKey("UzmanlikAlaniId");
                 });
 
             modelBuilder.Entity("FitnessApp.Models.EgitmenMusaitlik", b =>
@@ -483,6 +517,25 @@ namespace FitnessApp.Migrations
                         .IsRequired();
 
                     b.Navigation("Egitmen");
+                });
+
+            modelBuilder.Entity("FitnessApp.Models.EgitmenUzmanlik", b =>
+                {
+                    b.HasOne("FitnessApp.Models.Egitmen", "Egitmen")
+                        .WithMany("EgitmenUzmanliklari")
+                        .HasForeignKey("EgitmenId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FitnessApp.Models.UzmanlikAlani", "UzmanlikAlani")
+                        .WithMany()
+                        .HasForeignKey("UzmanlikAlaniId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Egitmen");
+
+                    b.Navigation("UzmanlikAlani");
                 });
 
             modelBuilder.Entity("FitnessApp.Models.Randevu", b =>
@@ -579,6 +632,8 @@ namespace FitnessApp.Migrations
 
             modelBuilder.Entity("FitnessApp.Models.Egitmen", b =>
                 {
+                    b.Navigation("EgitmenUzmanliklari");
+
                     b.Navigation("MusaitlikProgrami");
 
                     b.Navigation("Randevular");

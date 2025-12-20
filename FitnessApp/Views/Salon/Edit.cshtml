@@ -1,43 +1,44 @@
 ﻿@model FitnessApp.Models.Salon
 
-@{
-    ViewData["Title"] = "Salonu Düzenle";
-}
-
-<div class="container mt-4">
-    <div class="row">
-        <div class="col-md-6 offset-md-3">
-            <div class="card shadow-sm">
-                <div class="card-header bg-warning text-dark">
-                    <h4 class="mb-0">Salonu Düzenle</h4>
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-danger text-white py-3">
+                    <h5 class="mb-0 fw-bold">YENİ SALON TANIMLA</h5>
                 </div>
-                <div class="card-body">
-                    <form asp-action="Edit">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="card-body p-4 bg-white">
+                    <form asp-action="Create">
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label asp-for="SalonAdi" class="form-label fw-bold small text-muted text-uppercase">Salon İsmi</label>
+                                <input asp-for="SalonAdi" class="form-control rounded-0 border-2" required />
+                            </div>
 
-                        <input type="hidden" asp-for="Id" />
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="HizmetId" class="form-label fw-bold small text-muted text-uppercase">Verilen Hizmet (Branş)</label>
+                                <select asp-for="HizmetId" class="form-select rounded-0 border-2" asp-items="ViewBag.HizmetId"></select>
+                            </div>
 
-                        <div class="mb-3">
-                            <label asp-for="SalonAdi" class="form-label"></label>
-                            <input asp-for="SalonAdi" class="form-control" />
-                            <span asp-validation-for="SalonAdi" class="text-danger"></span>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Kapasite" class="form-label fw-bold small text-muted text-uppercase">Maksimum Kapasite</label>
+                                <input asp-for="Kapasite" type="number" class="form-control rounded-0 border-2" />
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="AcilisSaati" class="form-label fw-bold small text-muted text-uppercase">Açılış Saati (Örn: 9)</label>
+                                <input asp-for="AcilisSaati" type="number" min="0" max="23" class="form-control rounded-0 border-2" />
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="KapanisSaati" class="form-label fw-bold small text-muted text-uppercase">Kapanış Saati (Örn: 22)</label>
+                                <input asp-for="KapanisSaati" type="number" min="0" max="23" class="form-control rounded-0 border-2" />
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label asp-for="Kapasite" class="form-label"></label>
-                            <input asp-for="Kapasite" class="form-control" type="number" />
-                            <span asp-validation-for="Kapasite" class="text-danger"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="HizmetId" class="form-label">Verilen Hizmet</label>
-                            <select asp-for="HizmetId" class="form-control" asp-items="ViewBag.HizmetId"></select>
-                            <span asp-validation-for="HizmetId" class="text-danger"></span>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
-                            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                        <div class="d-flex justify-content-between pt-4 border-top">
+                            <a asp-action="Index" class="text-muted fw-bold small text-decoration-none pt-2">VAZGEÇ</a>
+                            <button type="submit" class="btn btn-danger px-5 py-2 fw-bold rounded-0 shadow">KAYDET</button>
                         </div>
                     </form>
                 </div>

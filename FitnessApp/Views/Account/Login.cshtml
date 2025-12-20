@@ -1,38 +1,55 @@
 ﻿@model FitnessApp.ViewModels.LoginViewModel
 
-<div class="container mt-5">
+<div class="container" style="margin-top: 120px; margin-bottom: 100px;">
     <div class="row justify-content-center">
-        <div class="col-md-4">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Giriş Yap</h4>
+        <div class="col-md-5 col-lg-4">
+            <div class="text-center mb-5 animate__animated animate__fadeIn">
+                <h1 class="fw-extrabold display-6" style="font-weight: 800; letter-spacing: -1px;">TEKRAR HOŞ GELDİN</h1>
+                <p class="text-muted small">Spor dolu bir güne hazır mısın?</p>
+            </div>
+
+            <div class="card shadow-lg border-0 overflow-hidden">
+                <div class="card-header bg-dark text-white py-3 border-bottom border-danger border-4 text-center">
+                    <h5 class="mb-0 fw-bold small text-uppercase">ÜYE GİRİŞİ</h5>
                 </div>
-                <div class="card-body">
+
+                <div class="card-body p-4 bg-white">
                     <form asp-action="Login" method="post">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
 
-                        <div class="mb-3">
-                            <label asp-for="Email" class="form-label"></label>
-                            <input asp-for="Email" class="form-control" placeholder="ornek@sakarya.edu.tr" />
-                            <span asp-validation-for="Email" class="text-danger"></span>
+                        <div class="mb-4">
+                            <label asp-for="Email" class="form-label fw-bold small text-muted text-uppercase">E-POSTA ADRESİ</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-2 border-end-0 rounded-0"><i class="bi bi-envelope text-danger"></i></span>
+                                <input asp-for="Email" class="form-control border-2 rounded-0 shadow-none" placeholder="ornek@sakarya.edu.tr" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
                         </div>
 
-                        <div class="mb-3">
-                            <label asp-for="Password" class="form-label"></label>
-                            <input asp-for="Password" class="form-control" type="password" />
-                            <span asp-validation-for="Password" class="text-danger"></span>
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label fw-bold small text-muted text-uppercase">ŞİFRE</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-2 border-end-0 rounded-0"><i class="bi bi-lock text-danger"></i></span>
+                                <input asp-for="Password" type="password" class="form-control border-2 rounded-0 shadow-none" placeholder="••••••" />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
                         </div>
 
-                        <div class="mb-3 form-check">
-                            <input asp-for="RememberMe" class="form-check-input" />
-                            <label asp-for="RememberMe" class="form-check-label">Beni Hatırla</label>
+                        <div class="mb-4 form-check">
+                            <input asp-for="RememberMe" class="form-check-input border-danger shadow-none" />
+                            <label asp-for="RememberMe" class="form-check-label small text-muted">Beni Hatırla</label>
                         </div>
 
-                        <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+                        <button type="submit" class="btn btn-danger w-100 rounded-0 fw-bold py-3 shadow animate__animated animate__pulse">GİRİŞ YAP</button>
+
+                        <div class="text-center mt-4 pt-3 border-top">
+                            <p class="small text-muted mb-0">
+                                Hesabın yok mu?
+                                <a asp-action="Register" class="text-danger fw-bold text-decoration-none">HEMEN KAYIT OL</a>
+                            </p>
+                        </div>
                     </form>
-                </div>
-                <div class="card-footer text-center">
-                    <small>Hesabın yok mu? <a asp-action="Register">Kayıt Ol</a></small>
                 </div>
             </div>
         </div>

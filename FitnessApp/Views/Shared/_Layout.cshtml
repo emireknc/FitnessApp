@@ -8,87 +8,116 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - FitnessApp</title>
+    <title>@ViewData["Title"] - FITAPP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/FitnessApp.styles.css" asp-append-version="true" />
+
+    <style>
+        .navbar-brand {
+            font-weight: 900 !important;
+            letter-spacing: -2px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Sert ve modern durur */
+        }
+
+        .flex-x {
+            color: #dc3545; /* Bootstrap Danger Kırmızısı */
+            display: inline-block;
+            transform: scale(1.2); /* X'i biraz daha patlatmak için */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 2. Navbar Linklerine Hover Efekti (Üstüne gelince Kırmızı) */
+        .nav-link {
+            transition: all 0.3s ease; /* Yumuşak geçiş */
+        }
+
+            .nav-link:hover {
+                color: #dc3545 !important; /* Bootstrap Danger Kırmızısı */
+                transform: translateY(-2px); /* Hafif yukarı kalksın */
+                text-shadow: 0 0 10px rgba(220, 53, 69, 0.5); /* Hafif kırmızı parlama */
+            }
+    </style>
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand fw-bold text-primary" asp-area="" asp-controller="Home" asp-action="Index">FitnessApp 💪</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-lg navbar-custom fixed-top shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-extrabold fs-2" asp-controller="Home" asp-action="Index">
+                    <span class="text-black">FLE</span><span class="text-danger">X</span><span class="text-black">UP</span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1 align-items-center">
+                    <ul class="navbar-nav flex-grow-1 mx-lg-4">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                            <a class="nav-link text-black fw-bold px-3" asp-controller="Home" asp-action="Index" style="letter-spacing: 0,5px; font-size: 1.0rem;">
+                                ANA SAYFA
+                            </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Gizlilik</a>
-                        </li>
-
-                        @if (User.IsInRole("Admin"))
+                        @if (User.Identity.IsAuthenticated && !User.IsInRole("Admin"))
                         {
-                            <li class="nav-item dropdown ms-2">
-                                <a class="nav-link dropdown-toggle btn btn-outline-danger text-danger btn-sm" href="#" id="adminMenu" role="button" data-bs-toggle="dropdown">
-                                    🔧 Admin Paneli
+                            <li class="nav-item">
+                                <a class="nav-link fw-bold text-danger" asp-controller="Randevu" asp-action="Create">DERS SEÇ / KAYIT OL</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-black fw-bold px-3" asp-controller="Home" asp-action="Index" style="letter-spacing: 0,5px; font-size: 1.0rem;">
+                                    RANDEVULARIM
                                 </a>
-                                <ul class="dropdown-menu shadow">
-                                    <li><h6 class="dropdown-header">Tanımlamalar</h6></li>
-                                    <li><a class="dropdown-item" asp-controller="Hizmet" asp-action="Index">Hizmet Yönetimi</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Uzmanlik" asp-action="Index">Uzmanlık Alanları</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Salon" asp-action="Index">Salon Yönetimi</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Egitmen" asp-action="Index">Eğitmen Yönetimi</a></li>
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li><h6 class="dropdown-header">Operasyon</h6></li>
-                                    <li><a class="dropdown-item" asp-controller="Ders" asp-action="Index">📅 Ders Programı Planla</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Randevu" asp-action="Index">📋 Tüm Randevular</a></li>
-                                </ul>
                             </li>
                         }
 
-                        @if (User.IsInRole("Uye"))
+                        @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
                         {
-                            <li class="nav-item ms-3">
-                                <a class="nav-link text-dark fw-bold" asp-controller="Randevu" asp-action="Index">
-                                    📅 Randevularım
-                                </a>
-                            </li>
-                            <li class="nav-item ms-2">
-                                <a class="btn btn-success text-white btn-sm" asp-controller="Randevu" asp-action="Create">
-                                    ➕ Ders Kaydı / Randevu Al
-                                </a>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-danger fw-bold" href="#" id="adminDrop" data-bs-toggle="dropdown">YÖNETİM</a>
+                                <ul class="dropdown-menu border-0 shadow-lg">
+                                    <li><a class="dropdown-item" asp-controller="Hizmet" asp-action="Index">Hizmetler</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Salon" asp-action="Index">Salonlar</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Egitmen" asp-action="Index">Eğitmenler</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Uzmanlik" asp-action="Index">Uzmanlık Alanları</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Randevu" asp-action="Index">Tüm Randevu Talepleri</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Ders" asp-action="Index">Ders/Program Oluşturma</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-info" asp-controller="IstatistikApi" asp-action="GetGenelOzet">Sistem Raporu</a></li>
+                                </ul>
                             </li>
                         }
                     </ul>
 
-                    <ul class="navbar-nav ms-auto">
+                    <ul class="navbar-nav ms-auto align-items-center gap-2">
                         @if (SignInManager.IsSignedIn(User))
                         {
                             var user = await UserManager.GetUserAsync(User);
                             var adSoyad = user?.AdSoyad ?? User.Identity.Name;
-
-                            <li class="nav-item">
-                                <span class="nav-link text-dark">Merhaba, <strong>@adSoyad</strong>!</span>
-                            </li>
-                            <li class="nav-item ms-2">
-                                <a class="btn btn-outline-secondary btn-sm mt-1" asp-controller="Account" asp-action="Logout">Çıkış Yap</a>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center p-0" href="#" id="userMenu" data-bs-toggle="dropdown">
+                                    <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 35px; height: 35px; font-weight: bold; font-size: 0.8rem;">
+                                        @adSoyad.Substring(0, 1).ToUpper()
+                                    </div>
+                                    <span class="small fw-bold text-dark">@adSoyad.ToUpper()</span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+                                    <li><a class="dropdown-item text-danger fw-bold" asp-controller="Account" asp-action="Logout">GÜVENLİ ÇIKIŞ</a></li>
+                                </ul>
                             </li>
                         }
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+                                <a class="nav-link small fw-bold text-dark" asp-controller="Account" asp-action="Login">GİRİŞ</a>
                             </li>
                             <li class="nav-item">
-                                <a class="btn btn-primary btn-sm mt-1 text-white" asp-controller="Account" asp-action="Register">Kayıt Ol</a>
+                                <a class="btn btn-danger btn-sm px-4 fw-bold rounded-0" asp-controller="Account" asp-action="Register">KAYIT OL</a>
                             </li>
                         }
                     </ul>
@@ -97,113 +126,112 @@
         </nav>
     </header>
 
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+    <main role="main" style="padding-top: 0;">
+        @RenderBody()
+    </main>
 
-    <footer class="border-top footer text-muted mt-5">
-        <div class="container text-center py-3">
-            &copy; @DateTime.Now.Year - FitnessApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Gizlilik Politikası</a>
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var user = await UserManager.GetUserAsync(User);
+        var ad = user?.AdSoyad.Split(' ')[0] ?? "Sporcu";
+
+        <button onclick="toggleAiModal()" class="ai-fab shadow-lg">
+            <i class="bi bi-robot"></i>
+        </button>
+
+        <div id="aiModal" class="ai-modal-overlay animate__animated animate__fadeInUp">
+            <div class="ai-header">
+                <h6 class="m-0 fw-bold text-white"><i class="bi bi-lightning-charge-fill text-danger me-2"></i>AI COACH</h6>
+                <button onclick="toggleAiModal()" class="btn-close btn-close-white small"></button>
+            </div>
+            <div id="chatHistory" class="ai-chat-body">
+                <div class="ai-message bot">
+                    Selam <strong>@ad</strong>! Bugün sınırları zorlamaya hazır mısın? 💪
+                </div>
+            </div>
+            <div class="ai-footer">
+                <div class="input-group">
+                    <textarea id="userPrompt" class="form-control border-0 bg-light small" placeholder="Mesajınızı yazın..." rows="1" style="resize: none;"></textarea>
+                    <button onclick="sendToGemini()" id="btnGonder" class="btn btn-danger">
+                        <i class="bi bi-send"></i>
+                    </button>
+                </div>
+                <div class="d-flex align-items-center mt-2">
+                    <input type="file" id="userImage" accept="image/*" class="d-none">
+                    <label for="userImage" class="btn btn-sm btn-outline-secondary border-0 small">
+                        <i class="bi bi-camera me-1"></i> Fotoğraf Ekle
+                    </label>
+                    <div id="loadingText" class="ms-auto small text-danger" style="display:none;">
+                        <span class="spinner-border spinner-border-sm"></span> Analiz ediliyor...
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <footer class="py-5 bg-dark text-white">
+        <div class="container text-center">
+            <p class="small text-white-50 mb-0">&copy; @DateTime.Now.Year - <span class="text-danger fw-bold">FITAPP</span> | B231210007</p>
         </div>
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
+    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 
-    <button onclick="openAiModal()" style="position: fixed; bottom: 30px; right: 30px; z-index: 9999; border-radius: 50%; width: 60px; height: 60px; border: none; background: linear-gradient(45deg, #2196F3, #673AB7); color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.2s;">
-        <i class="fa-solid fa-robot" style="font-size: 24px;"></i>
-    </button>
-
-    <div id="aiModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center;">
-        <div style="background: white; width: 90%; max-width: 500px; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; flex-direction: column; max-height: 80vh;">
-
-            <div style="background: linear-gradient(45deg, #2196F3, #673AB7); padding: 15px; color: white; display: flex; justify-content: space-between; align-items: center;">
-                <h5 style="margin: 0; font-weight: bold;">🤖 Fitness AI Asistanı</h5>
-                <button onclick="closeAiModal()" style="background: none; border: none; color: white; font-size: 20px; cursor: pointer;">&times;</button>
-            </div>
-
-            <div id="chatHistory" style="padding: 20px; flex-grow: 1; overflow-y: auto; background: #f8f9fa; min-height: 200px; font-family: 'Segoe UI', sans-serif;">
-                <div style="background: #e9ecef; padding: 10px; border-radius: 10px; margin-bottom: 10px; max-width: 85%; font-size: 14px;">
-                    Merhaba! Ben kişisel antrenörünüm. Sorunu yaz veya fotoğrafını yükle, hemen analiz edeyim. 💪
-                </div>
-            </div>
-
-            <div style="padding: 15px; background: white; border-top: 1px solid #ddd;">
-                <textarea id="userPrompt" class="form-control" placeholder="Sorunu buraya yaz..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 10px; resize: none;" rows="2"></textarea>
-
-                <div style="display: flex; gap: 10px; align-items: center;">
-                    <input type="file" id="userImage" accept="image/*" style="font-size: 11px; width: 55%;">
-                    <button onclick="sendToGemini()" id="btnGonder" style="background: #2196F3; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; flex-grow: 1; font-weight: bold; transition: 0.3s;">
-                        GÖNDER 🚀
-                    </button>
-                </div>
-                <small id="loadingText" style="display: none; color: #666; margin-top: 5px; font-style: italic;">Yapay zeka yazıyor... <span class="spinner-border spinner-border-sm"></span></small>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function openAiModal() { document.getElementById('aiModal').style.display = 'flex'; }
-        function closeAiModal() { document.getElementById('aiModal').style.display = 'none'; }
-        window.onclick = function(event) { if (event.target == document.getElementById('aiModal')) closeAiModal(); }
-
-        async function sendToGemini() {
-            var prompt = document.getElementById('userPrompt').value;
-            var fileInput = document.getElementById('userImage');
-            var chatHistory = document.getElementById('chatHistory');
-            var btn = document.getElementById('btnGonder');
-            var loading = document.getElementById('loadingText');
-
-            if (!prompt) return alert("Lütfen bir soru yazın!");
-
-            // Kullanıcı Mesajını Bas
-            chatHistory.innerHTML += `
-                <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
-                    <div style="background: #2196F3; color: white; padding: 10px 15px; border-radius: 15px 15px 0 15px; max-width: 80%; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
-                        ${prompt}
-                    </div>
-                </div>`;
-
-            chatHistory.scrollTop = chatHistory.scrollHeight;
-            btn.disabled = true; loading.style.display = "block";
-            document.getElementById('userPrompt').value = "";
-
-            var formData = new FormData();
-            formData.append("Soru", prompt);
-            if (fileInput.files.length > 0) formData.append("Resim", fileInput.files[0]);
-
-            try {
-                const response = await fetch('/api/YapayZeka/analiz-et', { method: 'POST', body: formData });
-                if (response.ok) {
-                    const data = await response.json();
-
-                    // 🔥 GÜNCELLEME: marked.parse() ile HTML'e çeviriyoruz
-                    var cleanHtml = marked.parse(data.cevap);
-
-                    chatHistory.innerHTML += `
-                        <div style="display: flex; justify-content: flex-start; margin-bottom: 15px;">
-                            <div style="background: white; color: #333; padding: 15px; border-radius: 15px 15px 15px 0; max-width: 95%; box-shadow: 0 2px 5px rgba(0,0,0,0.1); line-height: 1.5; font-size: 14px;">
-                                <strong style="color: #673AB7;">🤖 Gemini:</strong><br>
-                                ${cleanHtml}
-                            </div>
-                        </div>`;
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <script>
+            function toggleAiModal() {
+                const modal = document.getElementById('aiModal');
+                if (modal.style.display === 'flex') {
+                    modal.classList.remove('animate__fadeInUp');
+                    modal.classList.add('animate__fadeOutDown');
+                    setTimeout(() => { modal.style.display = 'none'; modal.classList.remove('animate__fadeOutDown'); }, 400);
                 } else {
-                    chatHistory.innerHTML += `<div style="color: red; text-align: center; margin: 10px;">Hata oluştu :(</div>`;
+                    modal.style.display = 'flex';
+                    modal.classList.add('animate__fadeInUp');
                 }
-            } catch (error) {
-                chatHistory.innerHTML += `<div style="color: red; text-align: center; margin: 10px;">Bağlantı hatası!</div>`;
-            } finally {
-                btn.disabled = false; loading.style.display = "none";
-                chatHistory.scrollTop = chatHistory.scrollHeight;
             }
-        }
-    </script>
+
+            async function sendToGemini() {
+                var prompt = document.getElementById('userPrompt').value;
+                var fileInput = document.getElementById('userImage');
+                var chatHistory = document.getElementById('chatHistory');
+                var btn = document.getElementById('btnGonder');
+                var loading = document.getElementById('loadingText');
+
+                if (!prompt && fileInput.files.length === 0) return;
+
+                chatHistory.innerHTML += `<div class="ai-message user">${prompt}</div>`;
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+
+                btn.disabled = true;
+                loading.style.display = "block";
+                document.getElementById('userPrompt').value = "";
+
+                var formData = new FormData();
+                formData.append("Soru", prompt);
+                if (fileInput.files.length > 0) formData.append("Resim", fileInput.files[0]);
+
+                try {
+                    const response = await fetch('/api/YapayZeka/analiz-et', { method: 'POST', body: formData });
+                    if (response.ok) {
+                        const data = await response.json();
+                        chatHistory.innerHTML += `<div class="ai-message bot">${marked.parse(data.cevap)}</div>`;
+                    }
+                } catch (error) {
+                    chatHistory.innerHTML += `<div class="ai-message bot bg-warning-subtle text-dark">Hata oluştu.</div>`;
+                } finally {
+                    btn.disabled = false;
+                    loading.style.display = "none";
+                    chatHistory.scrollTop = chatHistory.scrollHeight;
+                    fileInput.value = "";
+                }
+            }
+        </script>
+    }
 </body>
 </html>

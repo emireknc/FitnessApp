@@ -4,38 +4,52 @@
     ViewData["Title"] = "Dersi İptal Et";
 }
 
-<div class="container mt-5">
+<div class="container" style="margin-top: 120px; margin-bottom: 100px;">
     <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card border-danger shadow">
-                <div class="card-header bg-danger text-white">
-                    <h3 class="mb-0">🚨 Dersi İptal Et</h3>
-                </div>
-                <div class="card-body">
-                    <h5 class="card-title text-center mb-4">Bu dersi silmek istediğinize emin misiniz?</h5>
-
-                    <div class="alert alert-warning">
-                        <strong>Dikkat:</strong> Bu işlem geri alınamaz ve bu derse kayıtlı randevular da silinecektir.
+        <div class="col-md-6 text-center">
+            <div class="card shadow-lg border-danger border-2 animate__animated animate__pulse">
+                <div class="card-body p-5 bg-white">
+                    <div class="mb-4">
+                        <i class="bi bi-calendar-x-fill text-danger display-1"></i>
                     </div>
 
-                    <dl class="row">
-                        <dt class="col-sm-4">Ders Başlığı</dt>
-                        <dd class="col-sm-8">@Model.Baslik</dd>
+                    <h2 class="fw-bold text-dark mb-3">DERSİ İPTAL ET?</h2>
+                    <p class="text-muted mb-4">
+                        <strong class="text-danger">@Model.Baslik</strong> isimli antrenmanı silmek istediğinize emin misiniz? Bu işlem geri alınamaz.
+                    </p>
 
-                        <dt class="col-sm-4">Tarih</dt>
-                        <dd class="col-sm-8">@Model.TarihSaat.ToString("dd.MM.yyyy HH:mm")</dd>
+                    <div class="bg-light p-4 rounded-0 mb-4 text-start border-start border-danger border-4">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <small class="text-muted fw-bold d-block text-uppercase" style="font-size: 0.7rem;">Tarih & Saat</small>
+                                <span class="fw-bold">@Model.TarihSaat.ToString("dd.MM.yyyy HH:mm")</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <small class="text-muted fw-bold d-block text-uppercase" style="font-size: 0.7rem;">Süre</small>
+                                <span class="fw-bold">@Model.SureDakika Dakika</span>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted fw-bold d-block text-uppercase" style="font-size: 0.7rem;">Eğitmen</small>
+                                <span class="fw-bold">@Model.Egitmen?.AdSoyad?.ToUpper()</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <small class="text-muted fw-bold d-block text-uppercase" style="font-size: 0.7rem;">Salon</small>
+                                <span class="fw-bold">@Model.Salon?.SalonAdi</span>
+                            </div>
+                        </div>
+                    </div>
 
-                        <dt class="col-sm-4">Eğitmen</dt>
-                        <dd class="col-sm-8">@Model.Egitmen?.AdSoyad</dd>
+                    <div class="alert alert-warning rounded-0 border-0 small py-2 mb-4">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Bu derse kayıtlı olan tüm üye randevuları da otomatik olarak silinecektir.
+                    </div>
 
-                        <dt class="col-sm-4">Salon</dt>
-                        <dd class="col-sm-8">@Model.Salon?.SalonAdi</dd>
-                    </dl>
-
-                    <form asp-action="Delete" class="text-center mt-4">
+                    <form asp-action="Delete">
                         <input type="hidden" asp-for="Id" />
-                        <button type="submit" class="btn btn-danger btn-lg">Evet, İptal Et</button>
-                        <a asp-action="Index" class="btn btn-secondary btn-lg">Vazgeç</a>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg rounded-0 fw-bold py-3 shadow">EVET, DERSİ TAMAMEN SİL</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary rounded-0 py-2 mt-2 fw-bold small text-decoration-none">VAZGEÇ</a>
+                        </div>
                     </form>
                 </div>
             </div>

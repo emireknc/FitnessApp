@@ -4,50 +4,49 @@
     ViewData["Title"] = "Hizmeti Sil";
 }
 
-<div class="container mt-5">
+<div class="container" style="margin-top: 120px; margin-bottom: 100px;">
     <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow-lg border-0">
-                <div class="card-header bg-danger text-white text-center py-3">
-                    <h4 class="mb-0"><i class="bi bi-exclamation-triangle-fill"></i> Hizmet Silinecek</h4>
-                    <p class="mb-0 small opacity-75">Bu işlem geri alınamaz!</p>
-                </div>
-                <div class="card-body p-4">
+        <div class="col-md-5 animate__animated animate__shakeX">
+            <div class="card shadow-lg border-0 rounded-0 overflow-hidden">
+                @* Üst Tehlike Şeridi *@
+                <div class="bg-danger" style="height: 6px;"></div>
 
-                    <h5 class="text-center mb-4">Aşağıdaki hizmeti silmek istediğinize emin misiniz?</h5>
-
-                    <div class="list-group list-group-flush border rounded mb-4">
-                        <div class="list-group-item d-flex justify-content-between align-items-center">
-                            <span class="fw-bold text-muted">Hizmet Adı:</span>
-                            <span class="fw-bold text-dark fs-5">@Model.HizmetAdi</span>
+                <div class="card-body p-5 bg-white text-center">
+                    @* İkon ve Uyarı *@
+                    <div class="mb-4">
+                        <div class="d-inline-block bg-light rounded-circle p-4 mb-3">
+                            <i class="bi bi-exclamation-octagon-fill text-danger" style="font-size: 4rem;"></i>
                         </div>
-                        <div class="list-group-item">
-                            <span class="fw-bold text-muted d-block mb-1">Açıklama:</span>
-                            <span class="text-secondary fst-italic">
-                                @(string.IsNullOrEmpty(Model.Aciklama) ? "Açıklama girilmemiş." : Model.Aciklama)
-                            </span>
-                        </div>
-                        <div class="list-group-item d-flex justify-content-between align-items-center">
-                            <span class="fw-bold text-muted">Seans Ücreti:</span>
-                            <span class="badge bg-success bg-opacity-10 text-success border border-success fs-6">
-                                @Model.Ucret.ToString("C2")
-                            </span>
-                        </div>
-                        <div class="list-group-item d-flex justify-content-between align-items-center">
-                            <span class="fw-bold text-muted">Varsayılan Süre:</span>
-                            <span class="badge bg-secondary">@Model.VarsayilanSureDakika Dk</span>
-                        </div>
+                        <h2 class="fw-extrabold text-dark mb-2" style="font-weight: 800; letter-spacing: -1px;">DİKKAT!</h2>
+                        <h5 class="text-uppercase fw-bold text-muted small" style="letter-spacing: 2px;">Hizmet Siliniyor</h5>
                     </div>
 
-                    <form asp-action="Delete" class="d-grid gap-2">
-                        <input type="hidden" asp-for="Id" />
+                    <p class="text-muted mb-4">
+                        <strong class="text-danger">@Model.HizmetAdi</strong> branşını sistemden kalıcı olarak kaldırmak üzeresiniz. Bu branşa bağlı dersler ve veriler etkilenebilir.
+                    </p>
 
-                        <button type="submit" class="btn btn-danger btn-lg shadow-sm">
-                            <i class="bi bi-trash-fill"></i> Evet, Sil
-                        </button>
-                        <a asp-action="Index" class="btn btn-outline-secondary">
-                            <i class="bi bi-x-circle"></i> İptal / Vazgeç
-                        </a>
+                    @* Bilgi Özeti Kutusu *@
+                    <div class="bg-dark p-4 rounded-0 mb-4 text-start position-relative">
+                        <div class="position-absolute top-0 end-0 p-3 opacity-25">
+                            <i class="bi bi-info-square text-white fs-1"></i>
+                        </div>
+                        <div class="small fw-bold text-danger mb-1 text-uppercase" style="letter-spacing: 1px;">SİLİNECEK KAYIT</div>
+                        <div class="text-white fw-bold fs-5 text-uppercase">@Model.HizmetAdi</div>
+                        <div class="text-white-50 small mb-2">Varsayılan Süre: @Model.VarsayilanSureDakika Dakika</div>
+                        <div class="text-danger fw-extrabold fs-4">@Model.Ucret.ToString("C2")</div>
+                    </div>
+
+                    @* İşlem Formu *@
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg rounded-0 fw-bold py-3 shadow-sm text-uppercase" style="letter-spacing: 1px;">
+                                <i class="bi bi-trash3 me-2"></i> ONAYLA VE SİL
+                            </button>
+                            <a asp-action="Index" class="btn btn-link text-muted fw-bold text-decoration-none small mt-2">
+                                <i class="bi bi-arrow-left me-1"></i> VAZGEÇ, LİSTEYE DÖN
+                            </a>
+                        </div>
                     </form>
                 </div>
             </div>

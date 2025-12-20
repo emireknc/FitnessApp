@@ -1,29 +1,48 @@
 ﻿using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using Microsoft.AspNetCore.Hosting; // Bu kütüphane yolu bulmamızı sağlar
 
 namespace FitnessApp.Services
 {
     public class GeminiService
     {
+        private readonly IWebHostEnvironment _env;
+
+        // Dependency Injection ile ortam bilgisini alıyoruz
+        public GeminiService(IWebHostEnvironment env)
+        {
+            _env = env;
+        }
+
         public async Task<string> GetVucutAnalizi(string prompt, byte[] imageBytes = null)
         {
-            // Masaüstündeki apikey.txt dosyasını okuyoruz
-            string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-            string keyPath = Path.Combine(desktopPath, "apikey.txt");
+            // 1. Projenin ANA kök dizinini bulur (Web uygulamaları için en doğrusu budur)
+            string rootPath = _env.ContentRootPath;
+            string keyPath = Path.Combine(rootPath, "apikey.txt");
             string apiKey = "";
 
             try
             {
-                if (File.Exists(keyPath)) apiKey = (await File.ReadAllTextAsync(keyPath)).Trim();
-                else return "HATA: Masaüstünde 'apikey.txt' bulunamadı.";
+                if (File.Exists(keyPath))
+                {
+                    apiKey = await File.ReadAllTextAsync(keyPath);
+                    apiKey = apiKey.Trim();
+                }
+                else
+                {
+                    // Dosya bulunamazsa tam olarak nerede aradığını hatada gösterelim
+                    return $"HATA: 'apikey.txt' dosyası bulunamadı! \nAranan Yer: {keyPath}";
+                }
             }
-            catch { return "Dosya okuma hatası."; }
+            catch (Exception ex)
+            {
+                return "Dosya okuma hatası: " + ex.Message;
+            }
 
             using (var client = new HttpClient())
             {
-                // 🔥 İŞTE SENİN MODELİN: Ekran görüntüsünde yazan 'gemini-3-flash-preview'
-                // Google bu modeli senin hesabına tanımlamış, o yüzden bunu kullanıyoruz.
+                // Model: gemini-3-flash-preview
                 string url = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={apiKey}";
 
                 object requestBody;

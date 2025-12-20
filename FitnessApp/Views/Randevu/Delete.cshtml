@@ -1,38 +1,33 @@
 ﻿@model FitnessApp.Models.Randevu
 
 @{
-    ViewData["Title"] = "Randevu İptali";
+    ViewData["Title"] = "Randevu Sil";
 }
 
-<div class="container mt-5">
+<div class="container mt-5 pt-5 text-center">
     <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow border-danger">
-                <div class="card-header bg-danger text-white">
-                    <h4 class="mb-0">Randevu İptali</h4>
-                </div>
-                <div class="card-body">
-                    <h5 class="card-title text-center mb-4">Bu randevuyu iptal etmek istediğinize emin misiniz?</h5>
+        <div class="col-md-5">
+            <div class="card shadow-lg border-danger border-2">
+                <div class="card-body p-5 bg-white">
+                    <div class="mb-4">
+                        <i class="bi bi-calendar-x-fill text-danger display-1"></i>
+                    </div>
+                    <h2 class="fw-bold text-dark mb-3">RANDEVU SİLİNSİN Mİ?</h2>
+                    <p class="text-muted mb-4">
+                        <strong class="text-danger">@Model.AppUser?.AdSoyad</strong> isimli üyenin randevu kaydını silmek istediğinize emin misiniz?
+                    </p>
 
-                    <dl class="row">
-                        <dt class="col-sm-4">Ders Adı:</dt>
-                        <dd class="col-sm-8">@(Model.Ders?.Baslik ?? "-")</dd>
-
-                        <dt class="col-sm-4">Tarih ve Saat:</dt>
-                        <dd class="col-sm-8">@(Model.Ders?.TarihSaat.ToString("dd.MM.yyyy HH:mm") ?? "-")</dd>
-
-                        <dt class="col-sm-4">Salon:</dt>
-                        <dd class="col-sm-8">@(Model.Ders?.Salon?.SalonAdi?? "-")</dd>
-
-                        <dt class="col-sm-4">Eğitmen:</dt>
-                        <dd class="col-sm-8">@(Model.Ders?.Egitmen?.AdSoyad ?? "-")</dd>
-                    </dl>
+                    <div class="bg-light p-3 rounded-0 mb-4 text-start border-start border-danger border-3">
+                        <div class="small fw-bold text-muted mb-1 text-uppercase">Randevu Detayı</div>
+                        <div class="text-dark fw-bold">@Model.Ders?.Hizmet?.HizmetAdi</div>
+                        <div class="small text-muted">@Model.Ders?.TarihSaat.ToString("dd.MM.yyyy HH:mm")</div>
+                    </div>
 
                     <form asp-action="Delete">
                         <input type="hidden" asp-for="Id" />
                         <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-danger">Evet, İptal Et</button>
-                            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+                            <button type="submit" class="btn btn-danger btn-lg rounded-0 fw-bold py-3 shadow">EVET, RANDEVUYU SİL</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary rounded-0 py-2 mt-2 fw-bold small text-decoration-none">VAZGEÇ</a>
                         </div>
                     </form>
                 </div>

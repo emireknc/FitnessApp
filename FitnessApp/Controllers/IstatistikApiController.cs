@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace FitnessApp.Controllers
 {
     [Route("api/[controller]")]
-    [ApiController] // Bu bir REST API olduğunu belirtir
+    [ApiController]
     [Authorize(Roles = "Admin")]
     public class IstatistikApiController : ControllerBase
     {
@@ -18,16 +18,13 @@ namespace FitnessApp.Controllers
             _context = context;
         }
 
-        // GET: api/IstatistikApi/GenelOzet
         [HttpGet("GenelOzet")]
         public async Task<IActionResult> GetGenelOzet()
         {
-            // LINQ Sorguları ile veritabanından rapor çekme
             var toplamUye = await _context.Users.CountAsync();
             var toplamEgitmen = await _context.Egitmenler.CountAsync();
             var onayliRandevular = await _context.Randevular.CountAsync(r => r.Durum == RandevuDurumu.Onaylandi);
 
-            // En popüler hizmeti LINQ ile bulma
             var enPopulerHizmet = await _context.Randevular
                 .Include(r => r.Ders).ThenInclude(d => d.Hizmet)
                 .GroupBy(r => r.Ders.Hizmet.HizmetAdi)
@@ -44,22 +41,27 @@ namespace FitnessApp.Controllers
             });
         }
 
-        // GET: api/IstatistikApi/UyeRandevuRaporu
-        [HttpGet("UyeRandevuRaporu")]
-        public async Task<IActionResult> GetUyeRandevuRaporu()
+        [HttpGet("MusaitEgitmenler")]
+        public async Task<IActionResult> GetMusaitEgitmenler(DateTime? tarih)
         {
-            // Hangi üye kaç tane ONAYLI randevu almış? (Gruplandırma ve Filtreleme örneği)
-            var rapor = await _context.Randevular
-                .Where(r => r.Durum == RandevuDurumu.Onaylandi)
-                .GroupBy(r => r.AppUser.AdSoyad)
-                .Select(g => new {
-                    UyeAdi = g.Key,
-                    ToplamRandevu = g.Count()
+            if (tarih == null) tarih = DateTime.Now;
+
+            int gunId = (int)tarih.Value.DayOfWeek;
+            if (gunId == 0) gunId = 7;
+
+            // Filtreleme: Uzmanlıklar listelendi
+            var musaitEgitmenler = await _context.EgitmenMusaitlikleri
+                .Include(m => m.Egitmen).ThenInclude(e => e.EgitmenUzmanliklari).ThenInclude(eu => eu.UzmanlikAlani)
+                .Where(m => m.Gun == gunId)
+                .Select(m => new
+                {
+                    EgitmenAdi = m.Egitmen.AdSoyad,
+                    Uzmanliklar = m.Egitmen.EgitmenUzmanliklari.Select(eu => eu.UzmanlikAlani.Ad).ToList(),
+                    CalismaSaatleri = $"{m.BaslangicSaati}:00 - {m.BitisSaati}:00"
                 })
-                .OrderByDescending(x => x.ToplamRandevu)
                 .ToListAsync();
 
-            return Ok(rapor);
+            return Ok(musaitEgitmenler);
         }
     }
 }

@@ -4,66 +4,73 @@
     ViewData["Title"] = "Dersi Düzenle";
 }
 
-<div class="container mt-4">
+<div class="container" style="margin-top: 120px; margin-bottom: 100px;">
     <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow border-warning">
-                <div class="card-header bg-warning text-dark">
-                    <h4 class="mb-0">✏️ Dersi Düzenle</h4>
+        <div class="col-lg-8">
+            <div class="text-center mb-5 animate__animated animate__fadeIn">
+                <h6 class="text-warning fw-bold mb-0 text-uppercase">Program Güncelleme</h6>
+                <h1 class="fw-extrabold display-5" style="font-weight: 800;">DERSİ DÜZENLE</h1>
+                <p class="text-muted">Mevcut ders planını güncelleyebilir veya hizmet türünü değiştirerek yeniden yapılandırabilirsiniz.</p>
+            </div>
+
+            <div class="card shadow-lg border-0 overflow-hidden">
+                <div class="card-header bg-dark text-white py-3 border-bottom border-warning border-4">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-pencil-square me-2 text-warning"></i> DERS KAYDI #@Model.Id</h5>
                 </div>
-                <div class="card-body">
+                <div class="card-body p-4 bg-white">
                     <form asp-action="Edit">
-                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-0 small"></div>
                         <input type="hidden" asp-for="Id" />
 
-                        <div class="mb-3">
-                            <label asp-for="Baslik" class="form-label">Ders Başlığı</label>
-                            <input asp-for="Baslik" class="form-control" />
-                            <span asp-validation-for="Baslik" class="text-danger"></span>
+                        <div class="mb-4">
+                            <label asp-for="Baslik" class="form-label fw-bold small text-muted text-uppercase">Ders Başlığı</label>
+                            <input asp-for="Baslik" class="form-control rounded-0 border-2" />
+                            <span asp-validation-for="Baslik" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="TarihSaat" class="form-label fw-bold small text-muted text-uppercase">Tarih ve Saat</label>
+                                <input asp-for="TarihSaat" class="form-control rounded-0 border-2" type="datetime-local" />
+                                <span asp-validation-for="TarihSaat" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="SureDakika" class="form-label fw-bold small text-muted text-uppercase">Süre (Dakika)</label>
+                                <input asp-for="SureDakika" class="form-control rounded-0 border-2" />
+                                <span asp-validation-for="SureDakika" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="mb-4">
+                            <label asp-for="HizmetId" class="form-label fw-bold small text-danger text-uppercase">1. Ders Türü (Hizmet)</label>
+                            <select asp-for="HizmetId" class="form-select rounded-0 border-2 border-dark" asp-items="ViewBag.HizmetId" id="hizmetSecimi">
+                                <option value="">-- Seçiniz --</option>
+                            </select>
+                            <span asp-validation-for="HizmetId" class="text-danger small"></span>
                         </div>
 
                         <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label asp-for="TarihSaat" class="form-label">Tarih ve Saat</label>
-                                <input asp-for="TarihSaat" class="form-control" type="datetime-local" />
-                                <span asp-validation-for="TarihSaat" class="text-danger"></span>
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="SalonId" class="form-label fw-bold small text-muted text-uppercase">2. Salon</label>
+                                <select asp-for="SalonId" class="form-select rounded-0 border-2" id="salonSecimi">
+                                    <option value="">-- Hizmet Bekleniyor --</option>
+                                </select>
+                                <span asp-validation-for="SalonId" class="text-danger small"></span>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label asp-for="SureDakika" class="form-label">Süre (Dakika)</label>
-                                <input asp-for="SureDakika" class="form-control" />
-                                <span asp-validation-for="SureDakika" class="text-danger"></span>
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="EgitmenId" class="form-label fw-bold small text-muted text-uppercase">3. Eğitmen</label>
+                                <select asp-for="EgitmenId" class="form-select rounded-0 border-2" id="egitmenSecimi">
+                                    <option value="">-- Hizmet Bekleniyor --</option>
+                                </select>
+                                <span asp-validation-for="EgitmenId" class="text-danger small"></span>
                             </div>
                         </div>
 
-                        <hr />
-
-                        <div class="mb-3">
-                            <label asp-for="HizmetId" class="form-label fw-bold">1. Ders Türü (Hizmet)</label>
-                            <select asp-for="HizmetId" class="form-control" asp-items="ViewBag.HizmetId" id="hizmetSecimi">
-                                <option value="">-- Seçiniz --</option>
-                            </select>
-                            <span asp-validation-for="HizmetId" class="text-danger"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="SalonId" class="form-label">2. Salon</label>
-                            <select asp-for="SalonId" class="form-control" asp-items="ViewBag.SalonId" id="salonSecimi">
-                                <option value="">-- Önce Hizmet Seçiniz --</option>
-                            </select>
-                            <span asp-validation-for="SalonId" class="text-danger"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="EgitmenId" class="form-label">3. Eğitmen</label>
-                            <select asp-for="EgitmenId" class="form-control" asp-items="ViewBag.EgitmenId" id="egitmenSecimi">
-                                <option value="">-- Önce Hizmet Seçiniz --</option>
-                            </select>
-                            <span asp-validation-for="EgitmenId" class="text-danger"></span>
-                        </div>
-
-                        <div class="d-grid gap-2 mt-4">
-                            <button type="submit" class="btn btn-warning btn-lg">Değişiklikleri Kaydet</button>
-                            <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+                        <div class="d-flex justify-content-between align-items-center pt-4 border-top mt-2">
+                            <a asp-action="Index" class="btn btn-light rounded-0 px-4 fw-bold border small text-decoration-none">VAZGEÇ</a>
+                            <button type="submit" class="btn btn-dark px-5 py-2 fw-bold rounded-0 shadow">DEĞİŞİKLİKLERİ KAYDET</button>
                         </div>
                     </form>
                 </div>
@@ -72,20 +79,18 @@
     </div>
 </div>
 
-
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 
     <script>
         $(document).ready(function () {
-            
-            // Sayfa ilk açıldığında mevcut kayıtlı değerleri (Razor Modelden) alalım
+            // Mevcut kayıtlı değerleri Razor Model'den alıyoruz
             var baslangicHizmetId = $("#hizmetSecimi").val();
-            var baslangicSalonId = '@Model.SalonId';     
-            var baslangicEgitmenId = '@Model.EgitmenId'; 
+            var baslangicSalonId = '@Model.SalonId';
+            var baslangicEgitmenId = '@Model.EgitmenId';
 
-            // GENEL FONKSİYON: Listeleri çeker, boyar ve (varsa) eski seçimi geri yükler
             function listeleriGuncelle(hizmetId, secilecekSalonId, secilecekEgitmenId) {
                 if (!hizmetId) return;
 
@@ -97,71 +102,45 @@
                         var salonSelect = $("#salonSecimi");
                         var egitmenSelect = $("#egitmenSecimi");
 
-                        // 1. SALONLARI YENİDEN OLUŞTUR
-                        salonSelect.empty();
-                        salonSelect.append($('<option></option>').val("").html("-- Salon Seçiniz --"));
-                        
+                        // 1. SALONLARI DOLDUR
+                        salonSelect.empty().append($('<option></option>').val("").html("-- Salon Seçiniz --"));
                         $.each(data.salonlar, function (i, salon) {
                             var option = $('<option></option>').val(salon.id).html(salon.ad);
-                            
-                            // Uygun değilse gri yap
                             if (salon.uygunMu === false) {
-                                option.prop("disabled", true);
-                                option.css("color", "#999");
-                                option.html(salon.ad + " (Uygun Değil ❌)");
+                                option.prop("disabled", true).css("color", "#999").html(salon.ad + " (Uygun Değil ❌)");
                             } else {
-                                option.css("font-weight", "bold");
-                                option.html("✅ " + salon.ad);
+                                option.css("font-weight", "bold").html("✅ " + salon.ad);
                             }
                             salonSelect.append(option);
                         });
+                        if (secilecekSalonId) salonSelect.val(secilecekSalonId);
 
-                        // Eski seçimi geri yükle (Eğer listede varsa)
-                        if (secilecekSalonId) {
-                            salonSelect.val(secilecekSalonId);
-                        }
-
-                        // 2. EĞİTMENLERİ YENİDEN OLUŞTUR
-                        egitmenSelect.empty();
-                        egitmenSelect.append($('<option></option>').val("").html("-- Eğitmen Seçiniz --"));
-
+                        // 2. EĞİTMENLERİ DOLDUR
+                        egitmenSelect.empty().append($('<option></option>').val("").html("-- Eğitmen Seçiniz --"));
                         $.each(data.egitmenler, function (i, hoca) {
                             var option = $('<option></option>').val(hoca.id).html(hoca.ad);
-                            
                             if (hoca.uygunMu === false) {
-                                option.prop("disabled", true);
-                                option.css("color", "#999");
-                                option.html(hoca.ad + " (" + hoca.uzmanlik + " - Uygun Değil ❌)");
+                                option.prop("disabled", true).css("color", "#999").html(hoca.ad + " (" + hoca.uzmanlik + " - Uygun Değil ❌)");
                             } else {
-                                option.css("font-weight", "bold");
-                                option.html("✅ " + hoca.ad);
+                                option.css("font-weight", "bold").html("✅ " + hoca.ad);
                             }
                             egitmenSelect.append(option);
                         });
-
-                        // Eski seçimi geri yükle
-                        if (secilecekEgitmenId) {
-                            egitmenSelect.val(secilecekEgitmenId);
-                        }
-                    },
-                    error: function () {
-                        console.log("Veri çekme hatası.");
+                        if (secilecekEgitmenId) egitmenSelect.val(secilecekEgitmenId);
                     }
                 });
             }
 
-            // 1. DURUM: Sayfa ilk açıldığında otomatik çalıştır (Mevcut seçimi koru)
+            // Sayfa açılışında mevcutları yükle
             if (baslangicHizmetId) {
                 listeleriGuncelle(baslangicHizmetId, baslangicSalonId, baslangicEgitmenId);
             }
 
-            // 2. DURUM: Kullanıcı hizmeti değiştirdiğinde çalıştır (Seçimleri sıfırla)
+            // Hizmet değişince seçimleri temizle ve güncelle
             $("#hizmetSecimi").change(function () {
                 var yeniHizmetId = $(this).val();
-                // Hizmet değiştiği için salon ve hoca seçimini null gönderiyoruz ki temizlensin
                 listeleriGuncelle(yeniHizmetId, null, null);
             });
         });
     </script>
-}
 }

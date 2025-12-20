@@ -36,7 +36,7 @@ namespace FitnessApp.Controllers
         // EKLEME (POST)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,SalonAdi,Kapasite,HizmetId")] Salon salon)
+        public async Task<IActionResult> Create([Bind("Id,SalonAdi,Kapasite,HizmetId,AcilisSaati,KapanisSaati")] Salon salon)
         {
             if (ModelState.IsValid)
             {
@@ -44,7 +44,6 @@ namespace FitnessApp.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            // Hata olursa dropdown'ı tekrar doldur
             ViewData["HizmetId"] = new SelectList(_context.Hizmetler, "Id", "HizmetAdi", salon.HizmetId);
             return View(salon);
         }
@@ -65,7 +64,7 @@ namespace FitnessApp.Controllers
         // DÜZENLEME (POST)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,SalonAdi,Kapasite,HizmetId")] Salon salon)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,SalonAdi,Kapasite,HizmetId,AcilisSaati,KapanisSaati")] Salon salon)
         {
             if (id != salon.Id) return NotFound();
 
