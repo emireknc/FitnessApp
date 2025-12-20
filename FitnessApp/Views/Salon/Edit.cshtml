@@ -4,11 +4,15 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-danger text-white py-3">
-                    <h5 class="mb-0 fw-bold">YENİ SALON TANIMLA</h5>
+                <div class="card-header bg-warning text-dark py-3">
+                    <h5 class="mb-0 fw-bold">SALON BİLGİLERİNİ DÜZENLE</h5>
                 </div>
                 <div class="card-body p-4 bg-white">
-                    <form asp-action="Create">
+
+                    <form asp-action="Edit">
+
+                        <input type="hidden" asp-for="Id" />
+
                         <div class="row">
                             <div class="col-md-12 mb-3">
                                 <label asp-for="SalonAdi" class="form-label fw-bold small text-muted text-uppercase">Salon İsmi</label>
@@ -38,7 +42,8 @@
 
                         <div class="d-flex justify-content-between pt-4 border-top">
                             <a asp-action="Index" class="text-muted fw-bold small text-decoration-none pt-2">VAZGEÇ</a>
-                            <button type="submit" class="btn btn-danger px-5 py-2 fw-bold rounded-0 shadow">KAYDET</button>
+
+                            <button type="submit" class="btn btn-warning px-5 py-2 fw-bold rounded-0 shadow">GÜNCELLE</button>
                         </div>
                     </form>
                 </div>

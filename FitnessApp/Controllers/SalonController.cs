@@ -92,16 +92,40 @@ namespace FitnessApp.Controllers
         }
 
         // SILME (POST)
+        // SILME (POST)
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
+            // 1. Silinecek salonu bul
             var salon = await _context.Salonlar.FindAsync(id);
+
             if (salon != null)
             {
+                // 2. KRİTİK ADIM: Bu salonda yapılacak olan DERSLERİ bul
+                var bagliDersler = await _context.Dersler
+                    .Include(d => d.Randevular) // Derslere bağlı randevuları da getir
+                    .Where(d => d.SalonId == id)
+                    .ToListAsync();
+
+                // 3. Önce bu derslere ait RANDEVULARI temizle
+                foreach (var ders in bagliDersler)
+                {
+                    if (ders.Randevular != null && ders.Randevular.Any())
+                    {
+                        _context.Randevular.RemoveRange(ders.Randevular);
+                    }
+                }
+
+                // 4. Şimdi DERSLERİ sil 
+                _context.Dersler.RemoveRange(bagliDersler);
+
+                // 5. En son SALONU sil 
                 _context.Salonlar.Remove(salon);
+
                 await _context.SaveChangesAsync();
             }
+
             return RedirectToAction(nameof(Index));
         }
     }

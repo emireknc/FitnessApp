@@ -1,48 +1,32 @@
 ﻿using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration; // Bu gerekli
 
 namespace FitnessApp.Services
 {
     public class GeminiService
     {
-        private readonly IWebHostEnvironment _env;
+        private readonly IConfiguration _configuration;
 
-        // Dependency Injection ile ortam bilgisini alıyoruz
-        public GeminiService(IWebHostEnvironment env)
+        // Dependency Injection ile Configuration'ı alıyoruz (Secret'lara buradan erişeceğiz)
+        public GeminiService(IConfiguration configuration)
         {
-            _env = env;
+            _configuration = configuration;
         }
 
         public async Task<string> GetVucutAnalizi(string prompt, byte[] imageBytes = null)
         {
-            // 1. Projenin ANA kök dizinini bulur
-            string rootPath = _env.ContentRootPath;
-            string keyPath = Path.Combine(rootPath, "apikey.txt");
-            string apiKey = "";
+            // 1. API Anahtarını User Secrets'tan (veya sunucudaysa Environment'tan) çeker
+            string apiKey = _configuration["Gemini:ApiKey"];
 
-            try
+            if (string.IsNullOrEmpty(apiKey))
             {
-                if (File.Exists(keyPath))
-                {
-                    apiKey = await File.ReadAllTextAsync(keyPath);
-                    apiKey = apiKey.Trim();
-                }
-                else
-                {
-                    
-                    return $"HATA: 'apikey.txt' dosyası bulunamadı! \nAranan Yer: {keyPath}";
-                }
-            }
-            catch (Exception ex)
-            {
-                return "Dosya okuma hatası: " + ex.Message;
+                return "HATA: API Anahtarı bulunamadı! Lütfen 'Manage User Secrets' ile 'Gemini:ApiKey' alanını ekleyin.";
             }
 
             using (var client = new HttpClient())
             {
-                // Model: gemini-3-flash-preview
                 string url = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={apiKey}";
 
                 object requestBody;
@@ -80,19 +64,24 @@ namespace FitnessApp.Services
 
                     var response = await client.PostAsync(url, content);
                     var resultJson = await response.Content.ReadAsStringAsync();
+
+                    // Gelen JSON'u parse et
                     var jsonResponse = JObject.Parse(resultJson);
 
+                    // Hata kontrolü
                     if (jsonResponse["error"] != null)
                     {
-                        return "Google Hatası: " + jsonResponse["error"]?["message"]?.ToString();
+                        string mainError = jsonResponse["error"]?["message"]?.ToString();
+                        return $"Google Hatası: {mainError}";
                     }
 
+                    // Cevabı al
                     var textResponse = jsonResponse["candidates"]?[0]?["content"]?["parts"]?[0]?["text"]?.ToString();
-                    return textResponse ?? "Cevap boş geldi.";
+                    return textResponse ?? "Yapay zekadan boş cevap döndü.";
                 }
                 catch (Exception ex)
                 {
-                    return "Teknik Hata: " + ex.Message;
+                    return "Bağlantı Hatası: " + ex.Message;
                 }
             }
         }
