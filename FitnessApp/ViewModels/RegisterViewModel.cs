@@ -20,5 +20,14 @@ namespace FitnessApp.ViewModels
         [Display(Name = "Şifre Tekrar")]
         [Compare("Password", ErrorMessage = "Şifreler uyuşmuyor.")]
         public string ConfirmPassword { get; set; }
+
+        [Required(ErrorMessage = "Doğum tarihi zorunludur.")]
+        [DataType(DataType.Date)]
+        [Display(Name = "Doğum Tarihi")]
+        public DateTime DogumTarihi { get; set; }
+
+        [Required(ErrorMessage = "Cinsiyet seçimi zorunludur.")]
+        public string Cinsiyet { get; set; }
+
     }
 }

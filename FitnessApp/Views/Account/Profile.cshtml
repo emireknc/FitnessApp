@@ -1,0 +1,137 @@
+﻿@model FitnessApp.Models.AppUser
+
+@{
+    ViewData["Title"] = "Profilim";
+    var randevular = ViewBag.Randevular as List<FitnessApp.Models.Randevu>;
+
+    // Yaş hesaplama
+    var yas = Model.DogumTarihi.HasValue ? (DateTime.Now.Year - Model.DogumTarihi.Value.Year) : 0;
+}
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card bg-dark border-secondary shadow-lg mb-4">
+                <div class="card-body text-center p-4">
+                    <div class="bg-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow" style="width: 100px; height: 100px;">
+                        <span class="display-4 fw-bold text-white">@Model.AdSoyad.Substring(0, 1).ToUpper()</span>
+                    </div>
+                    <h3 class="fw-bold text-white mb-1">@Model.AdSoyad</h3>
+                    <p class="text-white-50 mb-3">@Model.Email</p>
+
+                    <div class="d-flex justify-content-center gap-3 mb-4 text-white-50 small">
+                        <span><i class="bi bi-cake2 me-1 text-danger"></i> @(yas > 0 ? yas + " Yaş" : "-")</span>
+                        <span>|</span>
+                        <span><i class="bi bi-gender-ambiguous me-1 text-danger"></i> @(Model.Cinsiyet ?? "-")</span>
+                    </div>
+
+                    <button class="btn btn-sm btn-outline-light w-100 mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#editForm">
+                        <i class="bi bi-pencil-square me-2"></i>BİLGİLERİMİ DÜZENLE
+                    </button>
+
+                    <div class="collapse text-start bg-black p-3 rounded border border-secondary mb-3" id="editForm">
+                        <form asp-action="ProfileUpdate" method="post">
+                            <div class="mb-2">
+                                <label class="small text-secondary">Ad Soyad</label>
+                                <input type="text" name="adSoyad" value="@Model.AdSoyad" class="form-control form-control-sm bg-dark text-white border-secondary">
+                            </div>
+                            <div class="mb-2">
+                                <label class="small text-secondary">Doğum Tarihi</label>
+                                <input type="date" name="dogumTarihi" value="@(Model.DogumTarihi?.ToString("yyyy-MM-dd"))" class="form-control form-control-sm bg-dark text-white border-secondary">
+                            </div>
+                            <div class="mb-3">
+                                <label class="small text-secondary">Cinsiyet</label>
+                                <select name="cinsiyet" class="form-select form-select-sm bg-dark text-white border-secondary">
+                                    <option value="Erkek" selected="@(Model.Cinsiyet == "Erkek")">Erkek</option>
+                                    <option value="Kadın" selected="@(Model.Cinsiyet == "Kadın")">Kadın</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-danger btn-sm w-100">KAYDET</button>
+                        </form>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Account" asp-action="UyeListesi" class="btn btn-outline-warning fw-bold">
+                                <i class="bi bi-shield-lock me-2"></i>ADMİN PANELİ
+                            </a>
+                        }
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="btn btn-outline-danger w-100 fw-bold">
+                                <i class="bi bi-box-arrow-right me-2"></i>ÇIKIŞ YAP
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <h4 class="text-white fw-bold mb-4 border-start border-danger border-5 ps-3">DERSLERİM</h4>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success bg-success bg-opacity-25 text-success border-success">@TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger bg-danger bg-opacity-25 text-danger border-danger">@TempData["Error"]</div>
+            }
+
+            @if (randevular != null && randevular.Any())
+            {
+                <div class="d-flex flex-column gap-3">
+                    @foreach (var r in randevular)
+                    {
+                        bool isPast = r.Ders.TarihSaat < DateTime.Now;
+                        string statusColor = r.Durum == FitnessApp.Models.RandevuDurumu.Onaylandi ? "success" :
+                        (r.Durum == FitnessApp.Models.RandevuDurumu.Reddedildi ? "danger" : "warning");
+                        string statusText = r.Durum == FitnessApp.Models.RandevuDurumu.Onaylandi ? "ONAYLANDI" :
+                        (r.Durum == FitnessApp.Models.RandevuDurumu.Reddedildi ? "REDDEDİLDİ" : "BEKLİYOR");
+
+                        <div class="card bg-dark border-secondary border-start border-@statusColor border-4 shadow-sm" style="@(isPast ? "opacity:0.6;" : "")">
+                            <div class="card-body d-flex justify-content-between align-items-center flex-wrap">
+                                <div>
+                                    <h5 class="fw-bold text-white mb-1">@r.Ders.Hizmet?.HizmetAdi</h5>
+                                    <div class="text-white-50 small mb-2">
+                                        <i class="bi bi-calendar-event me-2"></i>@r.Ders.TarihSaat.ToString("dd MMMM yyyy HH:mm")
+                                    </div>
+                                    <div class="text-white-50 small">
+                                        <i class="bi bi-person-badge me-2"></i>@r.Ders.Egitmen?.AdSoyad
+                                        <span class="mx-2">|</span>
+                                        <i class="bi bi-geo-alt me-2"></i>@r.Ders.Salon?.SalonAdi
+                                    </div>
+                                </div>
+                                <div class="text-end mt-3 mt-md-0">
+                                    <span class="badge bg-@statusColor bg-opacity-25 text-@statusColor mb-2 d-block">@statusText</span>
+
+                                    @if (!isPast)
+                                    {
+                                        <form asp-action="RandevuIptal" asp-route-id="@r.Id" method="post" onsubmit="return confirm('Bu dersten kaydınızı silmek istiyor musunuz?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary hover-bg-danger border-0">
+                                                <i class="bi bi-x-circle me-1"></i> İPTAL ET
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <small class="text-secondary fst-italic">Tamamlandı</small>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-dark text-center py-5 border-secondary">
+                    <i class="bi bi-calendar-x display-4 text-secondary mb-3"></i>
+                    <p class="text-white-50">Henüz kayıtlı bir dersiniz yok.</p>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-danger fw-bold rounded-0 mt-2">DERSLERE GÖZ AT</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,111 +1,359 @@
-﻿@{
+﻿@using System.Security.Claims
+@model FitnessApp.ViewModels.HomeViewModel
+
+@{
     ViewData["Title"] = "Ana Sayfa";
+    bool girisYaptiMi = User.Identity.IsAuthenticated;
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 }
 
+<style>
+    body {
+        background-color: #000;
+        color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* VİDEO & RESİM KONTEYNER AYARLARI */
+    .video-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+        background-color: #000; /* Video yüklenene kadar siyah zemin */
+    }
+
+    .section-video-bg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    /* 1. HERO (GİRİŞ) VİDEOSU AYARLARI */
+    .hero-video {
+        opacity: 0.5; /* Parlaklık dengesi */
+    }
+
+    /* 2. ORTA BÖLÜM VİDEOSU AYARLARI */
+    .content-video {
+        opacity: 0.25; /* Yazılar okunsun diye silik */
+        filter: grayscale(100%); /* Siyah-beyaz, şık durur */
+    }
+
+    /* 3. ADMİN VİDEOSU AYARLARI */
+    .admin-video {
+        opacity: 0.3;
+        filter: sepia(20%); /* Hafif vintage hava */
+    }
+
+    .hero-wrapper {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding-left: 5%;
+    }
+
+    .text-stroke {
+        -webkit-text-stroke: 1px #fff;
+        color: transparent;
+    }
+
+    /* KARTLARIN OKUNABİLİRLİĞİ İÇİN ARKA PLAN EFEKTLERİ */
+    .stat-card, .price-card, .card {
+        transition: 0.3s;
+        backdrop-filter: blur(10px); /* Arkadaki videoyu bulanıklaştırır */
+    }
+
+        .stat-card:hover {
+            border-color: #dc3545;
+            transform: translateY(-5px);
+        }
+
+        .price-card:hover {
+            transform: scale(1.05);
+        }
+
+    .hover-red-border:hover {
+        border-color: #dc3545 !important;
+    }
+
+    .hover-bg-danger:hover {
+        background: #dc3545;
+        border-color: #dc3545;
+    }
+</style>
+
 <section class="hero-wrapper">
-    <video autoplay muted loop playsinline class="hero-video-bg">
-        <source src="https://assets.mixkit.co/videos/preview/mixkit-man-training-arms-with-dumbbells-2303-large.mp4" type="video/mp4">
-    </video>
+    <div class="video-container">
+        <video autoplay muted loop playsinline class="section-video-bg hero-video"
+               poster="https://images.pexels.com/photos/1229356/pexels-photo-1229356.jpeg?auto=compress&cs=tinysrgb&w=1920">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-man-training-arms-with-dumbbells-2303-large.mp4" type="video/mp4">
+        </video>
+    </div>
 
-    <div class="hero-content animate__animated animate__fadeInLeft">
-        <h1 class="hero-title">
-            SINIRLARINI <br>
-            <span class="text-main-red" style="color: #e63946;">ZORLA</span> <br>
-            <span class="text-stroke">KENDİNİ YARAT</span>
-        </h1>
-        <p class="fs-5 mb-4 text-white-50">Sakarya'nın en modern fitness istasyonu. <br> Profesyonel eğitmenlerle hedefine odaklan.</p>
-
-        <div class="d-flex gap-3">
-            <button class="btn btn-fitness btn-fitness-red" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRegister">
-                HEMEN BAŞLA
-            </button>
-            <button class="btn btn-fitness btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#moreInfo">
-                KEŞFET
-            </button>
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center">
+            <div class="col-lg-8 hero-content animate__animated animate__fadeInLeft">
+                @if (girisYaptiMi)
+                {
+                    <h6 class="text-danger fw-bold" style="letter-spacing: 2px;">HOŞ GELDİN, @User.Identity.Name?.ToUpper()</h6>
+                    <h1 class="display-1 fw-bold mb-3" style="line-height: 0.9;">
+                        BUGÜNÜN <br>
+                        <span class="text-danger">ANTRENMANI</span> <br>
+                        <span class="text-stroke">SENİ BEKLİYOR</span>
+                    </h1>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#dersler" class="btn btn-danger btn-lg rounded-0 px-5 py-3 fw-bold shadow">
+                            PROGRAMI GÖR <i class="bi bi-calendar-check ms-2"></i>
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <h1 class="display-1 fw-bold mb-3" style="line-height: 0.9;">
+                        SINIRLARINI <br>
+                        <span class="text-danger">ZORLA</span> <br>
+                        <span class="text-stroke">KENDİNİ YARAT</span>
+                    </h1>
+                    <p class="fs-4 mb-5 text-white-50 w-75">Sakarya'nın en modern fitness istasyonu. Profesyonel eğitmenlerle hedefine odaklan.</p>
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-danger btn-lg rounded-0 px-5 py-3 fw-bold shadow" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRegister">
+                            HEMEN BAŞLA
+                        </button>
+                        <a href="#tanitim" class="btn btn-outline-light btn-lg rounded-0 px-5 py-3 fw-bold hover-red text-decoration-none">
+                            KEŞFET <i class="bi bi-chevron-down ms-2"></i>
+                        </a>
+                    </div>
+                }
+            </div>
         </div>
     </div>
+    <div class="position-absolute bottom-0 w-100" style="height: 150px; background: linear-gradient(to top, #000, transparent); z-index: 1;"></div>
 </section>
 
-<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRegister" aria-labelledby="offcanvasRegisterLabel">
-    <div class="offcanvas-header">
-        <h5 class="offcanvas-title fw-bold" id="offcanvasRegisterLabel">AİLEMİZE KATIL</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body">
-        <div class="text-center mb-4">
-            <i class="bi bi-fire text-danger display-1"></i>
-            <p class="text-muted">Formu doldur, uzmanlarımız seni arayıp en uygun programı çıkarsın.</p>
+@if (!girisYaptiMi)
+{
+    <div class="offcanvas offcanvas-end bg-dark text-white" tabindex="-1" id="offcanvasRegister">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title fw-bold font-monospace">FLEXUP <span class="text-danger">JOIN</span></h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
         </div>
-        <form id="quickContact">
-            <div class="mb-3">
-                <label class="form-label small fw-bold">AD SOYAD</label>
-                <input type="text" class="form-control rounded-0" placeholder="Emir Ekinci">
+        <div class="offcanvas-body p-4">
+            <div class="text-center mb-5">
+                <div class="bg-danger d-inline-block rounded-circle p-3 mb-3"><i class="bi bi-fire text-white display-4"></i></div>
+                <p class="text-white-50 small">Formu doldur, uzmanlarımız seni arasın.</p>
             </div>
-            <div class="mb-3">
-                <label class="form-label small fw-bold">E-POSTA</label>
-                <input type="email" class="form-control rounded-0" placeholder="emir@sakarya.edu.tr">
-            </div>
-            <button type="submit" class="btn btn-fitness btn-fitness-red w-100 mt-3">BİLGİ AL</button>
-        </form>
+            <form id="quickContact">
+                <div class="mb-4"><label class="form-label small fw-bold text-danger">AD SOYAD</label><input type="text" class="form-control bg-transparent text-white rounded-0 border-secondary py-2"></div>
+                <div class="mb-4"><label class="form-label small fw-bold text-danger">E-POSTA</label><input type="email" class="form-control bg-transparent text-white rounded-0 border-secondary py-2"></div>
+                <button type="submit" class="btn btn-danger w-100 py-3 fw-bold rounded-0">BİLGİ AL</button>
+            </form>
+        </div>
     </div>
-</div>
+}
 
-<div class="collapse" id="moreInfo">
-    <div class="container py-5">
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="stat-card text-center">
-                    <i class="bi bi-lightning-charge text-danger fs-1"></i>
-                    <h4 class="fw-bold mt-3">Hızlı Sonuç</h4>
-                    <p class="text-muted">AI destekli analizlerle gelişimini her an takip et.</p>
-                </div>
+<div id="@(girisYaptiMi ? "dersler" : "tanitim")" class="position-relative py-5 bg-black" style="min-height: 100vh;">
+
+    <div class="video-container">
+        <video autoplay muted loop playsinline class="section-video-bg content-video"
+               poster="https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg?auto=compress&cs=tinysrgb&w=1920">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-man-running-on-a-treadmill-2311-large.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="container py-5 position-relative" style="z-index: 2;">
+
+        @if (girisYaptiMi)
+        {
+            <div class="text-center mb-5 animate__animated animate__fadeInUp">
+                <h6 class="text-danger fw-bold text-uppercase" style="letter-spacing: 2px;">Aktif Program</h6>
+                <h2 class="display-4 fw-bold text-white">YAKLAŞAN <span class="text-danger">DERSLER</span></h2>
+                <p class="text-secondary">Kontenjanı dolmadan yerini ayırt.</p>
             </div>
-            <div class="col-md-4">
-                <div class="stat-card text-center">
-                    <i class="bi bi-shield-check text-danger fs-1"></i>
-                    <h4 class="fw-bold mt-3">Uzman Kadro</h4>
-                    <p class="text-muted">Alanında uzman eğitmenlerden birebir destek al.</p>
-                </div>
+
+            <div class="row g-4">
+                @if (Model.GelecekDersler != null && Model.GelecekDersler.Any())
+                {
+                    foreach (var ders in Model.GelecekDersler)
+                    {
+                        int onayliSayisi = ders.Randevular.Count(r => r.Durum == FitnessApp.Models.RandevuDurumu.Onaylandi);
+                        int kapasite = ders.Salon?.Kapasite ?? 0;
+                        var doluluk = kapasite > 0 ? (double)onayliSayisi / kapasite * 100 : 100;
+
+                        bool kullaniciBekliyor = ders.Randevular.Any(r => r.AppUserId == userId && r.Durum == FitnessApp.Models.RandevuDurumu.Bekliyor);
+                        bool kullaniciOnayli = ders.Randevular.Any(r => r.AppUserId == userId && r.Durum == FitnessApp.Models.RandevuDurumu.Onaylandi);
+
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card border-secondary h-100 rounded-0 shadow hover-red-border" style="background-color: rgba(17, 17, 17, 0.85);">
+                                <div class="card-header border-0 bg-transparent pt-4 px-4">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-danger rounded-0 px-2 py-1">@ders.Hizmet?.HizmetAdi</span>
+                                        <small class="text-white-50"><i class="bi bi-clock me-1"></i> @ders.TarihSaat.ToString("HH:mm")</small>
+                                    </div>
+                                </div>
+                                <div class="card-body px-4 pb-4">
+                                    <h4 class="fw-bold text-white mb-1">@ders.Egitmen?.AdSoyad</h4>
+                                    <p class="text-secondary small mb-3">@ders.TarihSaat.ToString("dd MMMM dddd")</p>
+
+                                    <div class="progress rounded-0 bg-secondary bg-opacity-25 mb-3" style="height: 6px;">
+                                        <div class="progress-bar bg-danger" style="width: @doluluk%"></div>
+                                    </div>
+                                    <div class="d-flex justify-content-between small text-white-50 mb-4">
+                                        <span>Doluluk</span>
+                                        <span>@onayliSayisi / @kapasite</span>
+                                    </div>
+
+                                    <form asp-controller="Randevu" asp-action="Create" method="post">
+                                        <input type="hidden" name="dersId" value="@ders.Id" />
+
+                                        @if (kullaniciOnayli)
+                                        {
+                                            <button type="button" class="btn btn-success w-100 rounded-0 fw-bold disabled">
+                                                <i class="bi bi-check-circle me-1"></i> KAYITLISINIZ
+                                            </button>
+                                        }
+                                        else if (kullaniciBekliyor)
+                                        {
+                                            <button type="button" class="btn btn-warning w-100 rounded-0 fw-bold text-dark disabled" style="opacity: 1;">
+                                                <i class="bi bi-hourglass-split me-1"></i> ONAY BEKLENİYOR
+                                            </button>
+                                        }
+                                        else if (onayliSayisi >= kapasite)
+                                        {
+                                            <button type="button" class="btn btn-secondary w-100 rounded-0 disabled">DOLU</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-outline-light w-100 rounded-0 fw-bold hover-bg-danger">KAYIT OL</button>
+                                        }
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="col-12 text-center mt-4">
+                        <a asp-controller="Randevu" asp-action="Create" class="btn btn-link text-danger text-decoration-none fw-bold">
+                            TÜM DERSLERİ GÖR <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="col-12 text-center text-white-50">
+                        <p>Yakın zamanda planlanmış bir ders bulunmuyor.</p>
+                    </div>
+                }
             </div>
-            <div class="col-md-4">
-                <div class="stat-card text-center">
-                    <i class="bi bi-clock-history text-danger fs-1"></i>
-                    <h4 class="fw-bold mt-3">7/24 Erişim</h4>
-                    <p class="text-muted">Sana uygun saatlerde antrenman yapma özgürlüğü.</p>
-                </div>
+        }
+        else
+        {
+            /* MİSAFİR GÖRÜNÜMÜ */
+            <div class="row g-4 mb-5 pb-5 border-bottom border-secondary border-opacity-25">
+                <div class="col-md-4 text-center"><i class="bi bi-lightning-charge-fill text-danger display-3"></i><h4 class="fw-bold mt-3 text-white">Hızlı Sonuç</h4><p class="text-white-50">AI destekli analizler.</p></div>
+                <div class="col-md-4 text-center"><i class="bi bi-shield-check text-danger display-3"></i><h4 class="fw-bold mt-3 text-white">Uzman Kadro</h4><p class="text-white-50">Sertifikalı eğitmenler.</p></div>
+                <div class="col-md-4 text-center"><i class="bi bi-clock-history text-danger display-3"></i><h4 class="fw-bold mt-3 text-white">7/24 Erişim</h4><p class="text-white-50">Esnek saatler.</p></div>
             </div>
-        </div>
+
+            <div class="text-center mb-5">
+                <h6 class="text-danger fw-bold text-uppercase" style="letter-spacing: 2px;">PAKETLERİMİZ</h6>
+                <h2 class="display-4 fw-bold text-white">SANA UYGUN PLANI <span class="text-danger">SEÇ</span></h2>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                @if (Model.Hizmetler != null && Model.Hizmetler.Any())
+                {
+                    int i = 0;
+                    foreach (var hizmet in Model.Hizmetler)
+                    {
+                        bool isPopular = (i == 1);
+                        string cardClass = isPopular ? "bg-danger text-white border-0 shadow-lg" : "bg-dark text-white border-secondary";
+                        string btnClass = isPopular ? "btn-white text-danger bg-white" : "btn-outline-light";
+
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card @cardClass h-100 rounded-0 price-card" style="background-color: @(isPopular ? "" : "rgba(33, 37, 41, 0.85) !important")">
+                                <div class="card-body p-5 text-center position-relative">
+                                    @if (isPopular)
+                                    {
+                                        <span class="badge bg-white text-danger position-absolute top-0 start-50 translate-middle rounded-0 px-3 py-2 fw-bold shadow">EN POPÜLER</span>
+                                    }
+                                    <h5 class="fw-bold text-uppercase mb-3 mt-2 @(isPopular ? "" : "text-secondary")">@hizmet.HizmetAdi</h5>
+                                    <div class="display-3 fw-bold mb-3">@hizmet.Ucret.ToString("C0")</div>
+                                    <ul class="list-unstyled mb-4 lh-lg small @(isPopular ? "text-white-50" : "text-secondary")">
+                                        <li><i class="bi bi-check2 text-danger me-2"></i>@hizmet.VarsayilanSureDakika Dk. Seans</li>
+                                        <li><i class="bi bi-check2 text-danger me-2"></i>Duş ve Dolap</li>
+                                    </ul>
+
+                                    <a asp-controller="Randevu" asp-action="Create" class="btn @btnClass w-100 rounded-0 fw-bold">
+                                        @(isPopular ? "HEMEN BAŞLA" : "DERS SEÇ")
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center text-white-50"><p>Henüz aktif bir hizmet paketi bulunmuyor.</p></div>
+                }
+            </div>
+        }
     </div>
 </div>
 
 @if (User.IsInRole("Admin"))
 {
-    <div class="container my-5">
-        <div class="p-5 bg-dark text-white shadow-lg">
-            <h2 class="fw-bold mb-4 border-start border-danger border-4 ps-3">📊 SİSTEM ÖZETİ</h2>
-            <div class="row g-4 text-center">
-                <div class="col-md-3">
-                    <div class="p-3 border border-secondary">
-                        <h6 class="text-danger small">TOPLAM ÜYE</h6>
-                        <h2 id="uyeSayisi" class="fw-bold">...</h2>
+    <div class="position-relative py-5 overflow-hidden" style="min-height: 80vh;">
+
+        <div class="video-container">
+            <video autoplay muted loop playsinline class="section-video-bg admin-video"
+                   poster="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=1920">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-athlete-working-out-with-heavy-ropes-2301-large.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="container my-5 position-relative" style="z-index: 2;">
+            <div class="p-5 text-white shadow-lg border-start border-danger border-5" style="background-color: rgba(33, 37, 41, 0.9);">
+                <h2 class="fw-bold mb-4 ps-3">👑 YÖNETİCİ ÖZETİ</h2>
+                <div class="row g-4 text-center">
+                    <div class="col-md-3">
+                        <div class="p-3 bg-black bg-opacity-50 border border-secondary border-opacity-25">
+                            <h6 class="text-danger small fw-bold">TOPLAM ÜYE</h6>
+                            <h2 id="uyeSayisi" class="fw-bold mb-0">...</h2>
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="p-3 border border-secondary">
-                        <h6 class="text-danger small">ONAYLI RANDEVULAR</h6>
-                        <h2 id="randevuSayisi" class="fw-bold">...</h2>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-black bg-opacity-50 border border-secondary border-opacity-25">
+                            <h6 class="text-danger small fw-bold">RANDEVULAR</h6>
+                            <h2 id="randevuSayisi" class="fw-bold mb-0">...</h2>
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="p-3 border border-secondary">
-                        <h6 class="text-danger small">EĞİTMENLER</h6>
-                        <h2 id="egitmenSayisi" class="fw-bold">...</h2>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-black bg-opacity-50 border border-secondary border-opacity-25">
+                            <h6 class="text-danger small fw-bold">EĞİTMENLER</h6>
+                            <h2 id="egitmenSayisi" class="fw-bold mb-0">...</h2>
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="p-3 border border-secondary">
-                        <h6 class="text-danger small">POPÜLER BRANŞ</h6>
-                        <h2 id="populerHizmet" class="fs-4 fw-bold">...</h2>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-black bg-opacity-50 border border-secondary border-opacity-25">
+                            <h6 class="text-danger small fw-bold">FAVORİ BRANŞ</h6>
+                            <h2 id="populerHizmet" class="fs-4 fw-bold mb-0 pt-2">...</h2>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -116,7 +364,6 @@
 @section Scripts {
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            // Admin istatistiklerini çek
             if (document.getElementById('uyeSayisi')) {
                 fetch('/api/IstatistikApi/GenelOzet')
                     .then(response => response.json())
@@ -125,7 +372,8 @@
                         document.getElementById('randevuSayisi').innerText = data.randevuSayisi;
                         document.getElementById('egitmenSayisi').innerText = data.egitmenSayisi;
                         document.getElementById('populerHizmet').innerText = data.populerHizmet;
-                    });
+                    })
+                    .catch(err => console.error("Veri çekilemedi:", err));
             }
         });
     </script>

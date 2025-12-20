@@ -1,5 +1,9 @@
 ﻿@model FitnessApp.ViewModels.RegisterViewModel
 
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
 <div class="container" style="margin-top: 100px; margin-bottom: 100px;">
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
@@ -19,10 +23,42 @@
                         <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
 
                         <div class="mb-4">
+                            <label asp-for="AdSoyad" class="form-label fw-bold small text-muted text-uppercase">AD SOYAD</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-2 border-end-0 rounded-0"><i class="bi bi-person text-danger"></i></span>
+                                <input asp-for="AdSoyad" class="form-control border-2 rounded-0 shadow-none" placeholder="Adınız ve Soyadınız" />
+                            </div>
+                            <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="DogumTarihi" class="form-label fw-bold small text-muted text-uppercase">DOĞUM TARİHİ</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-2 border-end-0 rounded-0"><i class="bi bi-calendar-event text-danger"></i></span>
+                                    <input asp-for="DogumTarihi" type="date" class="form-control border-2 rounded-0 shadow-none" />
+                                </div>
+                                <span asp-validation-for="DogumTarihi" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="Cinsiyet" class="form-label fw-bold small text-muted text-uppercase">CİNSİYET</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-2 border-end-0 rounded-0"><i class="bi bi-gender-ambiguous text-danger"></i></span>
+                                    <select asp-for="Cinsiyet" class="form-select border-2 rounded-0 shadow-none">
+                                        <option value="">Seçiniz</option>
+                                        <option value="Erkek">Erkek</option>
+                                        <option value="Kadın">Kadın</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="Cinsiyet" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
                             <label asp-for="Email" class="form-label fw-bold small text-muted text-uppercase">E-POSTA ADRESİ</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light border-2 border-end-0 rounded-0"><i class="bi bi-envelope-plus text-danger"></i></span>
-                                <input asp-for="Email" class="form-control border-2 rounded-0 shadow-none" placeholder="ornek@sakarya.edu.tr" />
+                                <input asp-for="Email" class="form-control border-2 rounded-0 shadow-none" placeholder="ornek@mail.com" />
                             </div>
                             <span asp-validation-for="Email" class="text-danger small"></span>
                         </div>

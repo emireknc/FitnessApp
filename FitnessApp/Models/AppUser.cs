@@ -10,8 +10,7 @@ namespace FitnessApp.Models
         [Display(Name = "Ad Soyad")]
         public string? AdSoyad { get; set; }
 
-        [Display(Name = "Telefon Numarası")]
-        [Phone]
-        public string? Telefon { get; set; }
+        public DateTime? DogumTarihi { get; set; } // Yeni
+        public string? Cinsiyet { get; set; }      // Yeni (Erkek/Kad
     }
 }

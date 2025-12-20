@@ -1,0 +1,222 @@
+﻿@model IEnumerable<FitnessApp.Models.AppUser>
+
+@{
+    ViewData["Title"] = "Üye Yönetimi";
+}
+
+<style>
+    /* Tablo Konteyneri: Hafif şeffaf, buzlu cam efektli */
+    .glass-panel {
+        background: rgba(33, 37, 41, 0.85);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        overflow: hidden;
+    }
+
+    /* Tablo Başlıkları */
+    .custom-table thead th {
+        background-color: rgba(220, 53, 69, 0.9);
+        color: white;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        border: none;
+        padding: 1.2rem 1.5rem;
+    }
+
+    /* Tablo Satırları */
+    .custom-table tbody td {
+        background-color: transparent;
+        color: #e0e0e0;
+        vertical-align: middle;
+        padding: 1.2rem 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 0.95rem;
+    }
+
+    /* Satır Hover Efekti */
+    .custom-table tbody tr {
+        transition: all 0.3s ease;
+    }
+
+        .custom-table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            transform: scale(1.01);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1;
+            position: relative;
+        }
+
+    /* Profil İkonu */
+    .avatar-circle {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, #444, #222);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.1rem;
+        border: 2px solid rgba(220, 53, 69, 0.5);
+        box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    /* Sil Butonu */
+    .btn-delete {
+        color: #ff6b6b;
+        border: 1px solid rgba(255, 107, 107, 0.3);
+        background: rgba(255, 107, 107, 0.1);
+        transition: all 0.3s;
+        border-radius: 8px;
+        padding: 0.4rem 1rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+        .btn-delete:hover {
+            background: #dc3545;
+            color: white;
+            box-shadow: 0 0 15px rgba(220, 53, 69, 0.6);
+            border-color: #dc3545;
+        }
+</style>
+
+<div class="container py-5">
+
+    <div class="row mb-5 align-items-center animate__animated animate__fadeInDown">
+        <div class="col-md-8">
+            <h6 class="text-danger fw-bold text-uppercase mb-2" style="letter-spacing: 2px;">YÖNETİM PANELİ</h6>
+            <h1 class="display-5 fw-bold text-white mb-0">ÜYE <span class="text-stroke">LİSTESİ</span></h1>
+            <p class="text-white-50 mt-2">Sisteme kayıtlı tüm sporcuları buradan yönetebilirsiniz.</p>
+        </div>
+        <div class="col-md-4 text-md-end mt-4 mt-md-0">
+            <div class="d-inline-block p-3 rounded-4 bg-dark border border-secondary border-opacity-50 shadow">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-danger rounded-3 p-2 text-white">
+                        <i class="bi bi-people-fill fs-4"></i>
+                    </div>
+                    <div class="text-start">
+                        <h3 class="fw-bold text-white mb-0">@Model.Count()</h3>
+                        <small class="text-white-50 text-uppercase fw-bold" style="font-size: 0.7rem;">TOPLAM SPORCU</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger border-0 shadow-lg mb-4 animate__animated animate__shakeX">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["Error"]
+        </div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success border-0 shadow-lg mb-4 bg-success text-white animate__animated animate__fadeIn">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+        </div>
+    }
+
+    <div class="glass-panel animate__animated animate__fadeInUp">
+        <div class="table-responsive">
+            <table class="table custom-table mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">SPORCU ADI</th>
+                        <th class="text-center">YAŞ</th>
+                        <th class="text-center">CİNSİYET</th>
+                        <th>İLETİŞİM</th>
+                        <th>KULLANICI ADI</th>
+                        <th class="text-end pe-4">YÖNET</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        var adHarf = !string.IsNullOrEmpty(user.AdSoyad) ? user.AdSoyad.Substring(0, 1).ToUpper() : "?";
+
+                        // Yaş Hesaplama
+                        var yas = user.DogumTarihi.HasValue ? (DateTime.Now.Year - user.DogumTarihi.Value.Year) : 0;
+
+                        // Cinsiyet İkonu ve Rengi
+                        var cinsiyetIkon = user.Cinsiyet == "Erkek" ? "bi-gender-male text-info" : (user.Cinsiyet == "Kadın" ? "bi-gender-female text-danger" : "bi-gender-ambiguous");
+
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar-circle">
+                                        @adHarf
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-white">@user.AdSoyad</div>
+                                        <small class="text-white-50" style="font-size: 0.75rem;">ID: @user.Id.Substring(0, 8)...</small>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="text-center">
+                                @if (yas > 0)
+                                {
+                                    <span class="badge bg-dark border border-secondary text-white fw-bold px-3">@yas</span>
+                                }
+                                else
+                                {
+                                    <span class="text-white-50">-</span>
+                                }
+                            </td>
+
+                            <td class="text-center">
+                                @if (!string.IsNullOrEmpty(user.Cinsiyet))
+                                {
+                                    <div class="d-flex align-items-center justify-content-center gap-2">
+                                        <i class="bi @cinsiyetIkon fs-5"></i>
+                                        <span>@user.Cinsiyet</span>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-white-50">-</span>
+                                }
+                            </td>
+
+                            <td>
+                                <div class="d-flex align-items-center text-white-50">
+                                    <i class="bi bi-envelope me-2 text-danger"></i>
+                                    @user.Email
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-dark border border-secondary text-white-50 fw-normal px-3 py-2 rounded-pill">
+                                    <i class="bi bi-person-badge me-1"></i> @user.UserName
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <form asp-controller="Account" asp-action="UyeSil" asp-route-id="@user.Id" method="post" onsubmit="return confirm('@user.AdSoyad adlı üyeyi kalıcı olarak silmek istediğinize emin misiniz?');">
+                                    <button type="submit" class="btn btn-delete">
+                                        <i class="bi bi-trash3"></i> SİL
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <div class="mb-3">
+                    <i class="bi bi-people text-secondary display-1 opacity-25"></i>
+                </div>
+                <h4 class="text-white fw-bold">Liste Boş</h4>
+                <p class="text-white-50">Henüz sisteme kayıtlı bir sporcu bulunmuyor.</p>
+            </div>
+        }
+    </div>
+</div>

@@ -20,28 +20,27 @@
         .navbar-brand {
             font-weight: 900 !important;
             letter-spacing: -2px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Sert ve modern durur */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         .flex-x {
-            color: #dc3545; /* Bootstrap Danger Kırmızısı */
+            color: #dc3545;
             display: inline-block;
-            transform: scale(1.2); /* X'i biraz daha patlatmak için */
+            transform: scale(1.2);
         }
 
         html {
             scroll-behavior: smooth;
         }
 
-        /* 2. Navbar Linklerine Hover Efekti (Üstüne gelince Kırmızı) */
         .nav-link {
-            transition: all 0.3s ease; /* Yumuşak geçiş */
+            transition: all 0.3s ease;
         }
 
             .nav-link:hover {
-                color: #dc3545 !important; /* Bootstrap Danger Kırmızısı */
-                transform: translateY(-2px); /* Hafif yukarı kalksın */
-                text-shadow: 0 0 10px rgba(220, 53, 69, 0.5); /* Hafif kırmızı parlama */
+                color: #dc3545 !important;
+                transform: translateY(-2px);
+                text-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
             }
     </style>
 </head>
@@ -60,17 +59,18 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1 mx-lg-4">
                         <li class="nav-item">
-                            <a class="nav-link text-black fw-bold px-3" asp-controller="Home" asp-action="Index" style="letter-spacing: 0,5px; font-size: 1.0rem;">
+                            <a class="nav-link text-black fw-bold px-3" asp-controller="Home" asp-action="Index" style="letter-spacing: 0.5px; font-size: 1.0rem;">
                                 ANA SAYFA
                             </a>
                         </li>
+
                         @if (User.Identity.IsAuthenticated && !User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
                                 <a class="nav-link fw-bold text-danger" asp-controller="Randevu" asp-action="Create">DERS SEÇ / KAYIT OL</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-black fw-bold px-3" asp-controller="Home" asp-action="Index" style="letter-spacing: 0,5px; font-size: 1.0rem;">
+                                <a class="nav-link text-black fw-bold px-3" asp-controller="Account" asp-action="Profile" style="letter-spacing: 0.5px; font-size: 1.0rem;">
                                     RANDEVULARIM
                                 </a>
                             </li>
@@ -85,8 +85,10 @@
                                     <li><a class="dropdown-item" asp-controller="Salon" asp-action="Index">Salonlar</a></li>
                                     <li><a class="dropdown-item" asp-controller="Egitmen" asp-action="Index">Eğitmenler</a></li>
                                     <li><a class="dropdown-item" asp-controller="Uzmanlik" asp-action="Index">Uzmanlık Alanları</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" asp-controller="Ders" asp-action="Index">Ders Programı</a></li>
                                     <li><a class="dropdown-item" asp-controller="Randevu" asp-action="Index">Tüm Randevu Talepleri</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Ders" asp-action="Index">Ders/Program Oluşturma</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="UyeListesi">Üye Yönetimi</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li><a class="dropdown-item text-info" asp-controller="IstatistikApi" asp-action="GetGenelOzet">Sistem Raporu</a></li>
                                 </ul>
@@ -107,6 +109,8 @@
                                     <span class="small fw-bold text-dark">@adSoyad.ToUpper()</span>
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+                                    <li><a class="dropdown-item fw-bold" asp-controller="Account" asp-action="Profile">PROFİLİM</a></li>
+                                    <li><hr class="dropdown-divider"></li>
                                     <li><a class="dropdown-item text-danger fw-bold" asp-controller="Account" asp-action="Logout">GÜVENLİ ÇIKIŞ</a></li>
                                 </ul>
                             </li>
