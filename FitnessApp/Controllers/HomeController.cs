@@ -27,7 +27,7 @@ namespace FitnessApp.Controllers
                     .Include(d => d.Hizmet)
                     .Include(d => d.Egitmen)
                     .Include(d => d.Randevular)
-                    .Include(d => d.Salon) // <--- EKSÝK OLAN PARÇA BUYDU
+                    .Include(d => d.Salon) 
                     .Where(d => d.TarihSaat > DateTime.Now)
                     .OrderBy(d => d.TarihSaat)
                     .Take(6)

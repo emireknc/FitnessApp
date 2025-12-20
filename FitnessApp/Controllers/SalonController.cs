@@ -20,7 +20,7 @@ namespace FitnessApp.Controllers
         // LISTELEME
         public async Task<IActionResult> Index()
         {
-            // Salonları listelerken, bağlı olduğu Hizmet'in adını da çekiyoruz (Include)
+            // Salonları listelerken, bağlı olduğu Hizmet'in adını da çekiyor 
             var salonlar = _context.Salonlar.Include(s => s.Hizmet);
             return View(await salonlar.ToListAsync());
         }
@@ -28,7 +28,7 @@ namespace FitnessApp.Controllers
         // EKLEME (GET)
         public IActionResult Create()
         {
-            // Dropdown için Hizmetler listesini gönderiyoruz
+            // Dropdown için Hizmetler listesini gönderiyor
             ViewData["HizmetId"] = new SelectList(_context.Hizmetler, "Id", "HizmetAdi");
             return View();
         }

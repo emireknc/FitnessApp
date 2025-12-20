@@ -17,7 +17,6 @@ namespace FitnessApp.Data
             await CreateRoleAsync(roleManager, "Uye");
 
             //2. Admin Kullanıcısı Var mı?
-            //DİKKAT: Kendi numaranı buraya yaz!
             string adminEmail = "b231210007@sakarya.edu.tr";
 
             var adminUser = await userManager.FindByEmailAsync(adminEmail);

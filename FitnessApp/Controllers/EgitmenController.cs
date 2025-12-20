@@ -117,7 +117,7 @@ namespace FitnessApp.Controllers
 
             if (egitmen != null)
             {
-                // SQL Hatasını Çözen Kritik Müdahale: Önce Dersler ve Randevular temizleniyor
+               
                 var bagliDersler = _context.Dersler.Where(d => d.EgitmenId == id);
                 _context.Dersler.RemoveRange(bagliDersler);
                 _context.EgitmenUzmanliklari.RemoveRange(egitmen.EgitmenUzmanliklari);
@@ -136,7 +136,7 @@ namespace FitnessApp.Controllers
 
             var egitmen = await _context.Egitmenler
                 .Include(e => e.EgitmenUzmanliklari)
-                .ThenInclude(eu => eu.UzmanlikAlani) // Uzmanlık isimlerini görmek için şart
+                .ThenInclude(eu => eu.UzmanlikAlani) 
                 .FirstOrDefaultAsync(m => m.Id == id);
 
             if (egitmen == null) return NotFound();

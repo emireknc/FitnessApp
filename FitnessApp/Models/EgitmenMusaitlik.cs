@@ -9,7 +9,7 @@ namespace FitnessApp.Models
 
         [Required]
         [Display(Name = "Gün")]
-        public int Gun { get; set; } // Pazartesi=1, Salı=2, ... Pazar=7
+        public int Gun { get; set; } // Pazartesi=1, Salı=2, ... 
 
         [Required]
         [Display(Name = "Başlangıç Saati")]

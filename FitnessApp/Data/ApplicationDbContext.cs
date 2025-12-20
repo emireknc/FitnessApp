@@ -17,7 +17,7 @@ namespace FitnessApp.Data
         public DbSet<Salon> Salonlar { get; set; }
         public DbSet<UzmanlikAlani> UzmanlikAlanlari { get; set; }
         public DbSet<EgitmenMusaitlik> EgitmenMusaitlikleri { get; set; }
-        public DbSet<EgitmenUzmanlik> EgitmenUzmanliklari { get; set; } // Yeni Tablo
+        public DbSet<EgitmenUzmanlik> EgitmenUzmanliklari { get; set; } 
         public DbSet<Ders> Dersler { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)

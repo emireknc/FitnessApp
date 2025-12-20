@@ -24,7 +24,7 @@
         height: 100%;
         overflow: hidden;
         z-index: 0;
-        background-color: #000; /* Video yüklenene kadar siyah zemin */
+        background-color: #000;
     }
 
     .section-video-bg {
@@ -36,21 +36,19 @@
         left: 0;
     }
 
-    /* 1. HERO (GİRİŞ) VİDEOSU AYARLARI */
+    /* VİDEO EFEKTLERİ */
     .hero-video {
-        opacity: 0.5; /* Parlaklık dengesi */
+        opacity: 0.5;
     }
 
-    /* 2. ORTA BÖLÜM VİDEOSU AYARLARI */
     .content-video {
-        opacity: 0.25; /* Yazılar okunsun diye silik */
-        filter: grayscale(100%); /* Siyah-beyaz, şık durur */
+        opacity: 0.25;
+        filter: grayscale(100%);
     }
 
-    /* 3. ADMİN VİDEOSU AYARLARI */
     .admin-video {
         opacity: 0.3;
-        filter: sepia(20%); /* Hafif vintage hava */
+        filter: sepia(20%);
     }
 
     .hero-wrapper {
@@ -73,10 +71,10 @@
         color: transparent;
     }
 
-    /* KARTLARIN OKUNABİLİRLİĞİ İÇİN ARKA PLAN EFEKTLERİ */
+    /* KART TASARIMLARI */
     .stat-card, .price-card, .card {
         transition: 0.3s;
-        backdrop-filter: blur(10px); /* Arkadaki videoyu bulanıklaştırır */
+        backdrop-filter: blur(10px);
     }
 
         .stat-card:hover {
@@ -132,9 +130,10 @@
                     </h1>
                     <p class="fs-4 mb-5 text-white-50 w-75">Sakarya'nın en modern fitness istasyonu. Profesyonel eğitmenlerle hedefine odaklan.</p>
                     <div class="d-flex gap-3">
-                        <button class="btn btn-danger btn-lg rounded-0 px-5 py-3 fw-bold shadow" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRegister">
-                            HEMEN BAŞLA
+                        <button type="button" class="btn btn-danger btn-lg rounded-0 px-5 py-3 fw-bold shadow animate__animated animate__pulse animate__infinite" data-bs-toggle="modal" data-bs-target="#vkeModal">
+                            VÜCUDUNU ANALİZ ET <i class="bi bi-calculator ms-2"></i>
                         </button>
+
                         <a href="#tanitim" class="btn btn-outline-light btn-lg rounded-0 px-5 py-3 fw-bold hover-red text-decoration-none">
                             KEŞFET <i class="bi bi-chevron-down ms-2"></i>
                         </a>
@@ -146,26 +145,54 @@
     <div class="position-absolute bottom-0 w-100" style="height: 150px; background: linear-gradient(to top, #000, transparent); z-index: 1;"></div>
 </section>
 
-@if (!girisYaptiMi)
-{
-    <div class="offcanvas offcanvas-end bg-dark text-white" tabindex="-1" id="offcanvasRegister">
-        <div class="offcanvas-header border-bottom border-secondary">
-            <h5 class="offcanvas-title fw-bold font-monospace">FLEXUP <span class="text-danger">JOIN</span></h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
-        </div>
-        <div class="offcanvas-body p-4">
-            <div class="text-center mb-5">
-                <div class="bg-danger d-inline-block rounded-circle p-3 mb-3"><i class="bi bi-fire text-white display-4"></i></div>
-                <p class="text-white-50 small">Formu doldur, uzmanlarımız seni arasın.</p>
+<div class="modal fade" id="vkeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-secondary shadow-lg">
+            <div class="modal-header border-bottom border-secondary">
+                <h5 class="modal-title fw-bold"><i class="bi bi-activity text-danger me-2"></i>VÜCUT KİTLE İNDEKSİ</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form id="quickContact">
-                <div class="mb-4"><label class="form-label small fw-bold text-danger">AD SOYAD</label><input type="text" class="form-control bg-transparent text-white rounded-0 border-secondary py-2"></div>
-                <div class="mb-4"><label class="form-label small fw-bold text-danger">E-POSTA</label><input type="email" class="form-control bg-transparent text-white rounded-0 border-secondary py-2"></div>
-                <button type="submit" class="btn btn-danger w-100 py-3 fw-bold rounded-0">BİLGİ AL</button>
-            </form>
+            <div class="modal-body p-4 text-center">
+
+                <div id="vkeForm">
+                    <p class="text-white-50 small mb-4">İdeal kilonuzda olup olmadığınızı öğrenmek için bilgilerinizi girin.</p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <label class="form-label text-danger fw-bold small">BOY (CM)</label>
+                            <input type="number" id="inputBoy" class="form-control bg-black text-white border-secondary text-center py-2" placeholder="180">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label text-danger fw-bold small">KİLO (KG)</label>
+                            <input type="number" id="inputKilo" class="form-control bg-black text-white border-secondary text-center py-2" placeholder="80">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="hesaplaVKE()" class="btn btn-outline-light w-100 fw-bold hover-bg-danger">HESAPLA</button>
+                </div>
+
+                <div id="vkeSonuc" style="display:none;" class="animate__animated animate__fadeIn">
+                    <h6 class="text-white-50">VKE DEĞERİNİZ</h6>
+                    <h1 class="display-3 fw-bold mb-0" id="vkeDeger">00.0</h1>
+                    <p class="fw-bold mb-3" id="vkeDurum">...</p>
+
+                    <div class="progress mb-4" style="height: 10px;">
+                        <div id="vkeBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+                    </div>
+
+                    <p class="small text-white-50 mb-4" id="vkeMesaj">...</p>
+
+                    <div class="d-flex gap-2">
+                        <button onclick="tekrarHesapla()" class="btn btn-outline-secondary w-50 small">TEKRAR</button>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-danger w-50 fw-bold">KAYIT OL</a>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </div>
-}
+</div>
+
 
 <div id="@(girisYaptiMi ? "dersler" : "tanitim")" class="position-relative py-5 bg-black" style="min-height: 100vh;">
 
@@ -376,5 +403,71 @@
                     .catch(err => console.error("Veri çekilemedi:", err));
             }
         });
+    </script>
+
+    <script>
+        function hesaplaVKE() {
+            var boy = document.getElementById('inputBoy').value;
+            var kilo = document.getElementById('inputKilo').value;
+
+            if (boy && kilo) {
+                // Formül: Kilo / (Boy(m) * Boy(m))
+                var boyMetre = boy / 100;
+                var vke = (kilo / (boyMetre * boyMetre)).toFixed(1);
+
+                var durum = "";
+                var renk = "";
+                var mesaj = "";
+                var barGenislik = "0%";
+
+                if (vke < 18.5) {
+                    durum = "ZAYIF";
+                    renk = "bg-warning";
+                    mesaj = "Kas kütleni artırmak için FlexUp beslenme programına ihtiyacın var.";
+                    barGenislik = "25%";
+                } else if (vke >= 18.5 && vke < 25) {
+                    durum = "İDEAL KİLO";
+                    renk = "bg-success";
+                    mesaj = "Harika! Formunu korumak ve güçlenmek için aramıza katıl.";
+                    barGenislik = "50%";
+                } else if (vke >= 25 && vke < 30) {
+                    durum = "FAZLA KİLOLU";
+                    renk = "bg-warning";
+                    mesaj = "Fazlalıklarından kurtulmak için en doğru yerdesin. Hemen başla!";
+                    barGenislik = "75%";
+                } else {
+                    durum = "OBEZİTE";
+                    renk = "bg-danger";
+                    mesaj = "Sağlığın için harekete geçme zamanı. Profesyonel destek seni bekliyor.";
+                    barGenislik = "100%";
+                }
+
+                // Sonuçları Yazdır
+                document.getElementById('vkeDeger').innerText = vke;
+
+                var durumText = document.getElementById('vkeDurum');
+                durumText.innerText = durum;
+                durumText.className = "fw-bold mb-3 " + (renk === "bg-success" ? "text-success" : (renk === "bg-danger" ? "text-danger" : "text-warning"));
+
+                document.getElementById('vkeMesaj').innerText = mesaj;
+
+                var bar = document.getElementById('vkeBar');
+                bar.className = "progress-bar progress-bar-striped progress-bar-animated " + renk;
+                bar.style.width = barGenislik;
+
+                // Ekran Değiştir
+                document.getElementById('vkeForm').style.display = 'none';
+                document.getElementById('vkeSonuc').style.display = 'block';
+            } else {
+                alert("Lütfen boy ve kilonuzu giriniz.");
+            }
+        }
+
+        function tekrarHesapla() {
+            document.getElementById('vkeForm').style.display = 'block';
+            document.getElementById('vkeSonuc').style.display = 'none';
+            document.getElementById('inputBoy').value = "";
+            document.getElementById('inputKilo').value = "";
+        }
     </script>
 }

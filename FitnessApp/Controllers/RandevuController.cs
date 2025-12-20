@@ -56,7 +56,7 @@ namespace FitnessApp.Controllers
             return View(musaitDersler);
         }
 
-        // 3. KAYIT OL (Çakışma Kontrolü Eklendi)
+        // 3. KAYIT OL 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(int dersId)
@@ -79,7 +79,7 @@ namespace FitnessApp.Controllers
                 return RedirectToAction(nameof(Create));
             }
 
-            // Saat Çakışması Kontrolü (Hoca Madde 3)
+            // Saat Çakışması Kontrolü 
             // Üyenin aynı saatte başka bir ONAYLI veya BEKLEYEN randevusu var mı?
             // Dersin 1 saat sürdüğünü varsayarak aralık kontrolü yapıyoruz.
             bool saatCakismasi = await _context.Randevular
@@ -214,7 +214,7 @@ namespace FitnessApp.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Roles = "Admin")] // Sadece admin düzenleyebilsin
+        [Authorize(Roles = "Admin")] 
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -245,14 +245,14 @@ namespace FitnessApp.Controllers
             {
                 try
                 {
-                    // Sadece izin verilen alanları güncelliyoruz (Güvenlik için)
+                   
                     var mevcutRandevu = await _context.Randevular.FindAsync(id);
                     if (mevcutRandevu == null) return NotFound();
 
                     mevcutRandevu.DersId = randevu.DersId;
                     mevcutRandevu.Durum = randevu.Durum;
                     mevcutRandevu.RedMesaji = randevu.RedMesaji;
-                    // Kayıt tarihi değişmemeli
+               
 
                     _context.Update(mevcutRandevu);
                     await _context.SaveChangesAsync();
@@ -264,7 +264,7 @@ namespace FitnessApp.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            // Hata varsa listeyi tekrar doldur
+        
             ViewData["DersId"] = new SelectList(_context.Dersler, "Id", "Baslik", randevu.DersId);
             return View(randevu);
         }

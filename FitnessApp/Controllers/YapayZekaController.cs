@@ -15,7 +15,7 @@ namespace FitnessApp.Controllers
             _geminiService = geminiService;
         }
 
-        // 🔥 KRİTİK AYAR: Bu satır sayesinde giriş yapmadan da çalışır!
+      
         [HttpPost("analiz-et")]
         [AllowAnonymous]
         public async Task<IActionResult> VucutAnaliziYap([FromForm] AnalizIstegi request)

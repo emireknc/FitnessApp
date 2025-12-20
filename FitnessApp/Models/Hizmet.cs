@@ -8,10 +8,10 @@ namespace FitnessApp.Models
 
         [Required(ErrorMessage = "Hizmet adı zorunludur.")]
         [Display(Name = "Hizmet Adı")]
-        public string HizmetAdi { get; set; } // Örn: Yoga, Pilates
+        public string HizmetAdi { get; set; } 
 
         [Display(Name = "Hizmet Açıklaması")]
-        public string? Aciklama { get; set; } // Detaylı bilgi (Örn: "Yeni başlayanlar için...")
+        public string? Aciklama { get; set; } 
 
         [Required]
         [Display(Name = "Seans Ücreti (TL)")]
@@ -19,10 +19,10 @@ namespace FitnessApp.Models
 
         [Required]
         [Display(Name = "Varsayılan Süre (Dakika)")]
-        public int VarsayilanSureDakika { get; set; } = 60; // Ders açarken otomatik gelecek süre
+        public int VarsayilanSureDakika { get; set; } = 60;
 
         // --- İLİŞKİLER ---
-        // Bir hizmetin (Yoga) birden çok dersi (Pazartesi Yogası, Salı Yogası) olur.
+        
         public ICollection<Ders>? Dersler { get; set; }
     }
 }

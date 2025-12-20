@@ -93,7 +93,7 @@ namespace FitnessApp.Controllers
         }
 
         // ==========================================
-        // PROFİL İŞLEMLERİ (EKSİK OLAN KISIM BURASIYDI)
+        // PROFİL İŞLEMLERİ 
         // ==========================================
 
         [Authorize]

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace FitnessApp.Controllers
 {
-    // DİKKAT: Bu Controller'daki tüm aksiyonlara sadece "Admin" rolündekiler girebilir.
+    // Bu Controller'daki tüm aksiyonlara sadece "Admin" rolündekiler girebilir.
     [Authorize(Roles = "Admin")]
     public class HizmetController : Controller
     {
@@ -19,8 +19,8 @@ namespace FitnessApp.Controllers
 
         // 1. Index (Listeleme): Tüm hizmetleri gösterir
         public async Task<IActionResult> Index()
-        {
-            // Veritabanından Hizmetler tablosundaki tüm verileri çekiyoruz.
+        { 
+            // Veritabanından Hizmetler tablosundaki tüm verileri çekiyor
             var hizmetler = await _context.Hizmetler.ToListAsync();
 
             // Verileri Index view'ına gönder.
@@ -38,7 +38,7 @@ namespace FitnessApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Models.Hizmet hizmet)
         {
-            // EKLENEN SATIR: Randevular listesi boş geleceği için doğrulamadan çıkarıyoruz.
+          
             ModelState.Remove("Randevular");
 
             if (ModelState.IsValid)
@@ -48,7 +48,7 @@ namespace FitnessApp.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            // Hata varsa ne olduğunu görmek için (Debug için) buraya breakpoint koyabilirsin
+            
             return View(hizmet);
         }
 
@@ -70,7 +70,6 @@ namespace FitnessApp.Controllers
         {
             if (id != hizmet.Id) return NotFound();
 
-            // Validasyon hatasını yine temizliyoruz
             ModelState.Remove("Randevular");
 
             if (ModelState.IsValid)
@@ -107,19 +106,19 @@ namespace FitnessApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            // İlişkili dersleri de kontrol etmek için Include ekledik
+            // İlişkili dersleri de kontrol etmek için Include eklendi
             var hizmet = await _context.Hizmetler
                 .Include(h => h.Dersler)
                 .FirstOrDefaultAsync(h => h.Id == id);
 
             if (hizmet != null)
             {
-                // GÜVENLİK KONTROLÜ: Eğer bu hizmete bağlı dersler varsa silme!
+                // GÜVENLİK KONTROLÜ: Eğer bu hizmete bağlı dersler varsa silme
                 if (hizmet.Dersler != null && hizmet.Dersler.Any())
                 {
                     // Kullanıcıya hata mesajı gösterip sayfada tutuyoruz
                     TempData["Error"] = "Bu hizmete ait tanımlı dersler var! Önce o dersleri silmelisiniz.";
-                    return RedirectToAction(nameof(Index)); // veya Delete view'ına geri döndürebilirsin
+                    return RedirectToAction(nameof(Index)); 
                 }
 
                 _context.Hizmetler.Remove(hizmet);

@@ -90,7 +90,6 @@
                 var salonSelect = $("#salonSecimi");
                 var egitmenSelect = $("#egitmenSecimi");
 
-                // SALONLARI DOLDUR
                 salonSelect.empty().append($('<option></option>').val("").html("-- Salon Seçiniz --"));
                 if (data.salonlar.length === 0) {
                     salonSelect.prop("disabled", true);
@@ -107,7 +106,6 @@
                     });
                 }
 
-                // EĞİTMENLERİ DOLDUR
                 egitmenSelect.empty().append($('<option></option>').val("").html("-- Eğitmen Seçiniz --"));
                 if (data.egitmenler.length === 0) {
                     egitmenSelect.prop("disabled", true);
@@ -156,7 +154,7 @@
                     type: 'GET',
                     data: {
                         hizmetId: secilenHizmetId,
-                        dersSaati: secilenTarih // Saati gönderiyoruz
+                        dersSaati: secilenTarih // Saati gönderir
                     },
                     success: function (data) {
                         listeleriDoldur(data);

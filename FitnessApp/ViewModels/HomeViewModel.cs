@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using FitnessApp.Models; // Hizmet ve Ders class'larını buradan tanıyacak
+using FitnessApp.Models; 
 
 namespace FitnessApp.ViewModels
 {

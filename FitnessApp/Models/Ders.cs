@@ -9,7 +9,7 @@ namespace FitnessApp.Models
 
         [Required(ErrorMessage = "Lütfen bir ders adı veya başlığı giriniz.")]
         [Display(Name = "Ders Adı")]
-        public string Baslik { get; set; } // Örn: "Sabah Yogası"
+        public string Baslik { get; set; } 
 
         [Required]
         [Display(Name = "Ders Tarihi ve Saati")]

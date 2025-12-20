@@ -37,7 +37,7 @@ namespace FitnessApp.Models
         public RandevuDurumu Durum { get; set; } = RandevuDurumu.Bekliyor;
 
         [Display(Name = "Red Nedeni")]
-        // Admin reddederse buraya açıklama yazacak (Boş olabilir)
+        // Admin reddederse buraya açıklama yazacak 
         public string? RedMesaji { get; set; }
     }
 }

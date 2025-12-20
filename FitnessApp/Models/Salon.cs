@@ -15,7 +15,7 @@ namespace FitnessApp.Models
         [Display(Name = "Kapasite (Kişi Sayısı)")]
         public int Kapasite { get; set; }
 
-        // --- YENİ EKLENEN ALANLAR (PDF Madde 1 Gereği) ---
+      
         [Required]
         [Range(0, 23)]
         [Display(Name = "Açılış Saati (0-23)")]
@@ -25,9 +25,9 @@ namespace FitnessApp.Models
         [Range(0, 23)]
         [Display(Name = "Kapanış Saati (0-23)")]
         public int KapanisSaati { get; set; } = 22; // Varsayılan 22:00
-        // ------------------------------------------------
+     
 
-        // İlişki: Bu salonda hangi hizmet veriliyor? (Örn: Yoga)
+        // İlişki: Bu salonda hangi hizmet veriliyor? 
         public int HizmetId { get; set; }
         [ForeignKey("HizmetId")]
         public Hizmet? Hizmet { get; set; }

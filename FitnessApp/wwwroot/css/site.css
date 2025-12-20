@@ -12,7 +12,7 @@ body {
     overflow-x: hidden;
 }
 
-/* Hero Section */
+/* Hero Seçimi */
 .hero-wrapper {
     position: relative;
     height: 100vh;
@@ -77,7 +77,7 @@ body {
         box-shadow: 0 10px 20px rgba(230, 57, 70, 0.3);
     }
 
-/* AI Floating Chat */
+/* AI Baloncuk Chat */
 .ai-fab {
     position: fixed;
     bottom: 30px;

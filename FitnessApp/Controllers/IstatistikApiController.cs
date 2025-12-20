@@ -49,7 +49,6 @@ namespace FitnessApp.Controllers
             int gunId = (int)tarih.Value.DayOfWeek;
             if (gunId == 0) gunId = 7;
 
-            // Filtreleme: Uzmanlıklar listelendi
             var musaitEgitmenler = await _context.EgitmenMusaitlikleri
                 .Include(m => m.Egitmen).ThenInclude(e => e.EgitmenUzmanliklari).ThenInclude(eu => eu.UzmanlikAlani)
                 .Where(m => m.Gun == gunId)

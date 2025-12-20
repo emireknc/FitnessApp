@@ -1,7 +1,7 @@
 ﻿using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Microsoft.AspNetCore.Hosting; // Bu kütüphane yolu bulmamızı sağlar
+using Microsoft.AspNetCore.Hosting;
 
 namespace FitnessApp.Services
 {
@@ -17,7 +17,7 @@ namespace FitnessApp.Services
 
         public async Task<string> GetVucutAnalizi(string prompt, byte[] imageBytes = null)
         {
-            // 1. Projenin ANA kök dizinini bulur (Web uygulamaları için en doğrusu budur)
+            // 1. Projenin ANA kök dizinini bulur
             string rootPath = _env.ContentRootPath;
             string keyPath = Path.Combine(rootPath, "apikey.txt");
             string apiKey = "";
@@ -31,7 +31,7 @@ namespace FitnessApp.Services
                 }
                 else
                 {
-                    // Dosya bulunamazsa tam olarak nerede aradığını hatada gösterelim
+                    
                     return $"HATA: 'apikey.txt' dosyası bulunamadı! \nAranan Yer: {keyPath}";
                 }
             }

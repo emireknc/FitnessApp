@@ -173,7 +173,7 @@ namespace FitnessApp.Controllers
             var hizmet = await _context.Hizmetler.FindAsync(hizmetId);
             if (hizmet == null || string.IsNullOrEmpty(dersSaati)) return Json(new { egitmenler = new List<object>(), salonlar = new List<object>() });
 
-            // Tarih ve Saat bilgisini parse et
+            
             if (!DateTime.TryParse(dersSaati, out DateTime secilenZaman))
                 return Json(new { egitmenler = new List<object>(), salonlar = new List<object>() });
 
